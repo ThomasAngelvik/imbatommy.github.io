@@ -1,0 +1,141 @@
+:root {
+  color-scheme: dark;
+  --ink: #101112;
+  --paper: #f2f0e9;
+  --amber: #f2bb56;
+  --muted: #bcbdbb;
+  --body: "Space Grotesk", "Helvetica Neue", sans-serif;
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ink); color: var(--paper); font: 1rem/1.6 var(--body); }
+a { color: inherit; }
+button { font: inherit; }
+img { display: block; width: 100%; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; }
+h2 { font-size: clamp(3rem, 6vw, 6.4rem); line-height: .88; letter-spacing: -.025em; }
+section[id] { scroll-margin-top: 1.25rem; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.shell { width: min(100% - 7rem, 1264px); margin-inline: auto; }
+.skip { position: absolute; z-index: 4; top: .75rem; left: .75rem; padding: .55rem 1rem; background: var(--amber); color: var(--ink); transform: translateY(-180%); }
+.skip:focus { transform: none; }
+
+.header { position: relative; z-index: 2; border-bottom: 1px solid #ffffff1c; background: #101112; }
+.header-inner { min-height: 75px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.wordmark { display: inline-flex; align-items: center; gap: .68rem; color: var(--paper); font-size: 1.55rem; font-weight: 700; letter-spacing: -.075em; line-height: 1; text-decoration: none; white-space: nowrap; }
+.wordmark small { color: var(--amber); font-size: .64em; letter-spacing: -.045em; }
+.moonmark {
+  display: inline-block;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  background: url("assets/icon.png?v=2") center / contain no-repeat;
+}
+.nav { display: flex; align-items: center; gap: clamp(1.2rem, 3vw, 2.9rem); }
+.nav a, .menu-toggle { text-decoration: none; font-weight: 700; font-size: .875rem; letter-spacing: .055em; text-transform: uppercase; }
+.nav a:hover, .nav a:focus-visible { color: var(--amber); }
+.nav .nav-cta, .menu-toggle { border: 1px solid #ae8848; color: var(--amber); padding: .57rem .96rem; }
+.nav .nav-cta:hover, .nav .nav-cta:focus-visible, .menu-toggle:hover { background: var(--amber); color: var(--ink); }
+.menu-toggle { background: transparent; cursor: pointer; }
+.menu-toggle[hidden] + .nav { display: flex; }
+
+.hero { position: relative; min-height: clamp(36rem, 74svh, 50rem); display: grid; isolation: isolate; background: #151618; overflow: hidden; }
+.hero-art { position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(90deg, #101112 0%, #101112ed 15%, #101112a1 36%, #10111216 62%, transparent 82%), linear-gradient(0deg, #101112db 0%, transparent 22%), url("assets/lunar-rover.jpg"); background-size: cover, cover, auto max(100%, 56vw); background-position: center, center, right 42%; background-repeat: no-repeat; }
+.hero-inner { position: relative; display: flex; align-items: center; padding-block: 4rem 5.25rem; }
+.hero-content { width: 67%; }
+.eyebrow { display: flex; align-items: center; gap: .7rem; font-size: .875rem; letter-spacing: .105em; font-weight: 700; line-height: 1.35; text-transform: uppercase; }
+.line { width: 26px; height: 1px; background: currentColor; flex: 0 0 26px; }
+.hero .eyebrow, .team .eyebrow { color: var(--amber); }
+.hero h1 { font-size: clamp(5rem, 9.75vw, 10.2rem); line-height: .81; letter-spacing: -.031em; margin-block: 1.25rem 1.6rem; }
+.hero h1 em { color: var(--amber); font-style: normal; }
+.hero-description { color: #dededb; max-width: 28rem; font-size: clamp(1.04rem, 1.45vw, 1.22rem); line-height: 1.52; }
+.actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.9rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; padding: .78rem 1.12rem; border: 1px solid transparent; min-height: 48px; font-size: .875rem; font-weight: 700; text-transform: uppercase; letter-spacing: .045em; text-decoration: none; }
+.button-primary { background: var(--amber); color: #141311; }
+.button-primary:hover, .button-primary:focus-visible { background: #ffcf7b; }
+.button-ghost { background: #1011126b; border-color: #e6e3db78; }
+.button-ghost:hover, .button-ghost:focus-visible { border-color: var(--paper); background: #101112; }
+.art-credit { position: absolute; bottom: 1.25rem; right: 0; color: #dadad8; font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; }
+
+.mission { background: var(--amber); color: var(--ink); }
+.mission-inner { min-height: 175px; display: grid; grid-template-columns: minmax(10rem, .95fr) 3fr; gap: 2rem; align-items: start; padding-block: 2.25rem; }
+.mission .eyebrow { margin-top: .42rem; }
+.mission h2 { font-size: clamp(2.7rem, 5vw, 4.7rem); }
+.mission p:not(.eyebrow) { max-width: 40rem; margin-top: .8rem; font-weight: 500; line-height: 1.5; }
+.mobile-break { display: none; }
+
+.rover { background: var(--paper); color: #171919; padding-block: clamp(4.1rem, 8vw, 8rem); }
+.rover .eyebrow { color: #775115; }
+.rover h2, .team h2, .involved h2 { margin-top: .9rem; }
+.rover-grid { margin-top: clamp(1.6rem, 3.6vw, 3.3rem); display: grid; grid-template-columns: 1.25fr 1fr; align-items: start; gap: clamp(2rem, 6vw, 6.25rem); }
+.rover-figure img { aspect-ratio: 1.44; object-fit: cover; background-color: #252525; }
+.rover-figure figcaption { margin-top: .65rem; color: #565652; font-size: .875rem; }
+.section-intro { font-size: 1.125rem; max-width: 30rem; line-height: 1.5; margin-bottom: 1.35rem; }
+.system-list { border-top: 1px solid #29292340; }
+.system-list details { border-bottom: 1px solid #29292340; }
+.system-list summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; cursor: pointer; list-style: none; padding-block: .8rem; font-weight: 700; font-size: 1.05rem; }
+.system-list summary::-webkit-details-marker { display: none; }
+.system-list summary::after { content: ""; width: .7rem; height: .7rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translate(-.15rem, -.18rem) rotate(45deg); }
+.system-list details[open] summary::after { transform: translate(-.15rem, .18rem) rotate(225deg); }
+.system-list summary:hover { color: #775115; }
+.system-list details p { color: #464641; padding: 0 1.5rem .95rem 0; }
+
+.team { background: #171819; padding-block: clamp(4.1rem, 8vw, 8rem); }
+.team-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(2rem, 7vw, 7rem); }
+.team-roles { border-top: 1px solid #ffffff35; }
+.team-roles div { padding: .95rem 0 1.15rem; border-bottom: 1px solid #ffffff35; }
+h3 { font-size: 1.12rem; line-height: 1.25; }
+.team-roles p { color: var(--muted); margin-top: .38rem; }
+
+.involved { background: var(--amber); color: var(--ink); padding-block: clamp(3.5rem, 6vw, 6rem); }
+.involved-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 7vw, 7rem); }
+.involved-options { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 1.4rem; }
+.involved-options p { margin-top: .45rem; line-height: 1.5; }
+.text-link { display: inline-block; font-weight: 700; margin-top: .7rem; text-underline-offset: .22em; }
+.text-link:hover { text-decoration-thickness: .14em; }
+.involved-options .contact-note { grid-column: 1 / -1; border-top: 1px solid #18191455; margin-top: 0; padding-top: .9rem; font-size: .9rem; }
+.footer { background: var(--ink); color: var(--muted); }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; min-height: 108px; padding-block: 1.5rem; }
+.footer-inner p, .footer-inner > a:last-child { font-size: .875rem; }
+.footer-inner > a:last-child { text-underline-offset: .2em; }
+
+@media (max-width: 1050px) {
+  .shell { width: calc(100% - 4rem); }
+  .hero-content { width: 76%; }
+  .involved-options { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 660px) {
+  .shell { width: calc(100% - 2.5rem); }
+  .header-inner { min-height: 65px; flex-wrap: wrap; gap: 0; }
+  .wordmark { font-size: 1.38rem; }
+  .nav { flex-basis: 100%; flex-wrap: wrap; gap: .7rem 1.2rem; padding-block: .65rem 1.05rem; }
+  .hero { min-height: 0; }
+  .hero-inner { align-items: start; min-height: 42rem; padding-block: 2.75rem 16.5rem; }
+  .hero-art { background-image: linear-gradient(180deg, #101112 0%, #101112 36%, #101112df 45%, transparent 65%, #10111222 82%, #101112da 100%), url("assets/lunar-rover.jpg"); background-size: cover, auto 76%; background-position: center, 71% bottom; background-repeat: no-repeat; }
+  .hero-content { width: 100%; }
+  .hero h1 { font-size: clamp(3.8rem, 13.1vw, 6.6rem); margin-block: .9rem 1rem; }
+  .hero-description { max-width: 23rem; }
+  .actions { margin-top: 1.2rem; gap: .6rem; }
+  .button { padding-inline: .7rem; font-size: .875rem; }
+  .art-credit { bottom: .8rem; }
+  .mission-inner, .rover-grid, .team-inner, .involved-inner { grid-template-columns: 1fr; gap: 1rem; }
+  .mission-inner { padding-block: 1.7rem 2rem; }
+  .mission .eyebrow { margin-top: 0; }
+  .rover-grid, .team-roles, .involved-options { margin-top: 1.45rem; }
+  .footer-inner { flex-wrap: wrap; justify-content: space-between; }
+  .footer-inner p { flex-basis: 100%; order: 3; }
+}
+
+@media (max-width: 360px) {
+  .hero-inner { padding-bottom: 19rem; }
+  .mobile-break { display: initial; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
