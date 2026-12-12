@@ -24,5 +24,6 @@ GitHub Pages serves `docs/index.html` as the homepage. The empty `docs/.nojekyll
 
 - Edit page content in `docs/index.html`, styles in `docs/styles.css`, and the mobile menu in `docs/site.js`.
 - The rover images in `docs/assets/` are labeled as concept illustrations.
-- The Get Involved section is ready for the official contact and recruitment links when available.
+- The Get Involved section links to the team’s recruitment email and Instagram account.
+- The three SVGs in `logo-options/` are alternatives for review. GitHub Pages publishes only `docs/`.
 - The site loads its typefaces from Google Fonts and uses system fonts when those are unavailable.

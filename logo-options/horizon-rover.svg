@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="434" height="124" viewBox="0 0 434 124" role="img" aria-labelledby="title desc">
+<title id="title">UiS MoonLab · Horizon Rover</title>
+<desc id="desc">A rover cresting the lunar horizon. This lockup uses light lettering for a dark background.</desc>
+<circle cx="63" cy="62" r="32" fill="none" stroke="#f2f0e9" stroke-width="3.2"/>
+<path d="M25 78 101 47" fill="none" stroke="#f2bb56" stroke-width="3.6" stroke-linecap="round"/>
+<g transform="translate(64 62) rotate(-22.2)" stroke="#f2f0e9" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M-16-8v-10h25l6 6v4M-2-18v-9h7"/>
+  <circle cx="-11" cy="-6.6" r="4.2"/>
+  <circle cx="10" cy="-6.6" r="4.2"/>
+  <path d="M-6.8-8H5.8"/>
+</g>
+<g transform="translate(128 60)" fill="none" stroke="#f2f0e9" stroke-width="4.5" stroke-linejoin="round">
+  <path d="M0 29V0l14 16L28 0v29"/>
+  <path d="M50 0h11a8 8 0 0 1 8 8v13a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8Z"/>
+  <path d="M91 0h11a8 8 0 0 1 8 8v13a8 8 0 0 1-8 8H91a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8Z"/>
+  <path d="M124 29V0l27 29V0m15 0v29h24m10 0 14-29 14 29m-23-10h18"/>
+  <path d="M241 29V0h15q10 0 10 7.25t-10 7.25h-15m15 0q11 0 11 7.25T256 29h-15"/>
+</g>
+<text x="128" y="43" fill="#f2bb56" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2.6">UiS</text>
+</svg>

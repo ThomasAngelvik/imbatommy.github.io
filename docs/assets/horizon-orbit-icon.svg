@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 7 110 110">
+<title>UiS MoonLab</title>
+<circle cx="63" cy="62" r="55" fill="#101112"/>
+<circle cx="63" cy="62" r="31" fill="none" stroke="#f2f0e9" stroke-width="3.2"/>
+<g transform="rotate(-25 63 62)" fill="none" stroke="#f2bb56" stroke-width="3.2" stroke-linecap="round">
+  <path d="M35 50c-13 3-20 7-20 12 0 8 22 15 48 15s48-7 48-15c0-5-7-9-20-12"/>
+  <circle cx="103" cy="70" r="4.2" fill="#f2bb56"/>
+</g>
+</svg>
