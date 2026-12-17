@@ -26,9 +26,10 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
       <nav class="nav" id="site-nav" aria-label="Main navigation">
         <a href="#mission">Mission</a>
-        <a href="#rover">The Rover</a>
+        <a href="#rover">Scanner</a>
+        <a href="#rover-systems">The Rover</a>
         <a href="#team">Team</a>
-        <a class="nav-cta" href="#get-involved">Get Involved</a>
+        <a class="nav-cta" href="#get-involved">Join the team</a>
       </nav>
     </div>
   </header>
@@ -39,10 +40,10 @@
         <div class="hero-content">
           <p class="eyebrow"><span class="line" aria-hidden="true"></span> University of Stavanger</p>
           <h1 id="hero-title">Building for<br><em>the Moon.</em></h1>
-          <p class="hero-description">We’re UiS MoonLab, a student organization working on lunar rovers at the University of Stavanger.</p>
+          <p class="hero-description">We’re UiS MoonLab. Our student team is designing a rover to map lava tubes beneath the Moon’s surface.</p>
           <div class="actions">
-            <a class="button button-primary" href="#rover">Explore the Rover</a>
-            <a class="button button-ghost" href="#get-involved">Get Involved</a>
+            <a class="button button-primary" href="#rover"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M2 12h20"/></svg> Try the scanner</a>
+            <a class="hero-join" href="#get-involved">Join the team</a>
           </div>
         </div>
         <p class="art-credit">Lunar rover concept illustration</p>
@@ -59,15 +60,26 @@
     </section>
     <div id="rover">
       <section class="scan" aria-labelledby="scan-title" hidden>
-        <div class="shell scan-heading">
-          <div>
-            <p class="eyebrow"><span class="line" aria-hidden="true"></span> Rover simulation</p>
-            <h2 id="scan-title">Scan for lava tubes.</h2>
+        <div class="scan-frame">
+          <div class="shell scan-heading">
+            <div>
+              <p class="eyebrow"><span class="line" aria-hidden="true"></span> Rover simulation</p>
+              <h2 id="scan-title">Scan for lava tubes.</h2>
+            </div>
+            <div class="scan-key">
+              <p id="scan-help"><span class="mouse-help">Move your cursor or use the arrow keys.</span><span class="touch-help">Drag to move the rover.</span></p>
+              <div class="key"><span>Scan beam</span><span>Lava tubes</span></div>
+            </div>
+          </div>
+          <div class="scan-stage" data-hairline data-hairline-theme="dark" role="slider" tabindex="0"
+               aria-label="Rover position" aria-describedby="scan-help" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <svg aria-hidden="true" focusable="false"></svg>
           </div>
         </div>
-        <div class="scan-stage" data-hairline data-hairline-theme="dark" role="slider" tabindex="0"
-             aria-label="Rover position" aria-describedby="scan-help" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-          <svg aria-hidden="true" focusable="false"></svg>
+        <div class="explainer shell">
+          <details><summary>What is a lava tube?</summary>
+          <p>When the outside of a lava flow cools and hardens, molten rock can still flow inside. If that lava drains away, it can leave a hollow passage. Our goal is to map these hidden spaces from the surface.</p>
+          <p>This simulation uses an imagined tunnel network.</p></details>
         </div>
       </section>
       <section class="rover" id="rover-systems" aria-labelledby="rover-title">
@@ -76,7 +88,10 @@
           <h2 id="rover-title">Made for rough ground.</h2>
           <div class="rover-grid">
             <figure class="rover-figure">
-              <img src="assets/rover-wheel.jpg" alt="Concept illustration of a mesh rover wheel and its suspension" width="1200" height="900" loading="lazy">
+              <div class="wheel-image">
+                <img src="assets/rover-wheel.jpg" alt="Concept illustration of a mesh rover wheel and its suspension" width="1200" height="900" loading="lazy">
+                <button class="inspect button" hidden aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg> Inspect wheel</button>
+              </div>
               <figcaption>Rover wheel and suspension concept</figcaption>
             </figure>
             <div class="rover-details">
@@ -120,8 +135,16 @@
           <h2 id="involved-title">Help build what’s next.</h2>
         </div>
         <div class="involved-options">
-          <div><h3>For students</h3><p>Want to build lunar rovers at UiS? Email us to ask about joining the team.</p><a class="button button-dark" href="mailto:t.angelvik@stud.uis.no">Email us to join</a></div>
-          <div><h3>For collaborators</h3><p>Materials, workshop access and technical mentorship can all help students take a rover from design to testing.</p></div>
+          <div class="paths" hidden role="group" aria-label="Contact reason">
+            <button data-interest="join" aria-pressed="true">Join as a student</button>
+            <button data-interest="support" aria-pressed="false">Collaborate</button>
+          </div>
+          <p id="pitch">Tell us what you study and which part of the rover project you’d like to work on.</p>
+          <div class="mail-actions">
+            <a id="mail" class="button button-dark" href="mailto:t.angelvik@stud.uis.no?subject=Joining%20UiS%20MoonLab">Email the team</a>
+            <button id="copy" hidden class="button"><span class="swap"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V3h12v2"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span><span aria-live="polite">Copy email</span></button>
+          </div>
+          <span id="email-address">t.angelvik@stud.uis.no</span>
           <p class="social-links"><a class="inline-link" href="https://www.instagram.com/uis_moonlab/">Follow @uis_moonlab on Instagram</a></p>
         </div>
       </div>
@@ -139,5 +162,21 @@
       </nav>
     </div>
   </footer>
+
+  <dialog id="wheel" aria-labelledby="wheel-heading">
+    <button class="dismiss" aria-label="Close wheel view" autofocus><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <div class="closeup">
+      <img src="assets/rover-wheel.jpg" alt="Concept wheel showing the woven mesh, central hub and suspension spring">
+      <div class="markers" role="group" aria-label="Wheel components">
+        <button aria-label="Mesh tread" aria-pressed="true">1</button>
+        <button aria-label="Wheel hub" aria-pressed="false">2</button>
+        <button aria-label="Suspension" aria-pressed="false">3</button>
+      </div>
+    </div>
+    <div class="part-info" aria-live="polite">
+      <div><p class="eyebrow">Wheel concept</p><h2 id="wheel-heading">Mesh tread</h2></div>
+      <p id="part-text">The woven metal surface can flex against uneven ground. Raised strips across the tread help the wheel grip loose soil.</p>
+    </div>
+  </dialog>
 </body>
 </html>
