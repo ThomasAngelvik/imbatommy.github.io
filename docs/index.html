@@ -13,6 +13,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
+  <script src="vendor/hairline.js" defer></script>
+  <script src="rover-scan.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -55,35 +57,49 @@
         </div>
       </div>
     </section>
-    <section class="rover" id="rover" aria-labelledby="rover-title">
-      <div class="shell">
-        <p class="eyebrow"><span class="line" aria-hidden="true"></span> The rover</p>
-        <h2 id="rover-title">Made for rough ground.</h2>
-        <div class="rover-grid">
-          <figure class="rover-figure">
-            <img src="assets/rover-wheel.jpg" alt="Concept illustration of a mesh rover wheel and its suspension" width="1200" height="900" loading="lazy">
-            <figcaption>Rover wheel and suspension concept</figcaption>
-          </figure>
-          <div class="rover-details">
-            <p class="section-intro">Loose dust, rocks and steep slopes change how a rover needs to move. Explore three systems that help it get around.</p>
-            <div class="system-list">
-              <details name="rover-systems" open>
-                <summary>Mobility</summary>
-                <p>Wheels need traction on loose terrain. The suspension helps keep them in contact with the ground as the rover crosses rocks and dips.</p>
-              </details>
-              <details name="rover-systems">
-                <summary>Electronics</summary>
-                <p>Power and control systems connect the motors, sensors and onboard computer. Every component has to fit within the rover’s size and power limits.</p>
-              </details>
-              <details name="rover-systems">
-                <summary>Software</summary>
-                <p>Rover software connects operator commands and sensor readings to what the hardware actually does, from steering the wheels to reporting back on the rover’s condition.</p>
-              </details>
+    <div id="rover">
+      <section class="scan" aria-labelledby="scan-title" hidden>
+        <div class="shell scan-heading">
+          <div>
+            <p class="eyebrow"><span class="line" aria-hidden="true"></span> Rover simulation</p>
+            <h2 id="scan-title">Scan for lava tubes.</h2>
+          </div>
+        </div>
+        <div class="scan-stage" data-hairline data-hairline-theme="dark" role="slider" tabindex="0"
+             aria-label="Rover position" aria-describedby="scan-help" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <svg aria-hidden="true" focusable="false"></svg>
+        </div>
+      </section>
+      <section class="rover" id="rover-systems" aria-labelledby="rover-title">
+        <div class="shell">
+          <p class="eyebrow"><span class="line" aria-hidden="true"></span> The rover</p>
+          <h2 id="rover-title">Made for rough ground.</h2>
+          <div class="rover-grid">
+            <figure class="rover-figure">
+              <img src="assets/rover-wheel.jpg" alt="Concept illustration of a mesh rover wheel and its suspension" width="1200" height="900" loading="lazy">
+              <figcaption>Rover wheel and suspension concept</figcaption>
+            </figure>
+            <div class="rover-details">
+              <p class="section-intro">Loose dust, rocks and steep slopes change how a rover needs to move. Explore three systems that help it get around.</p>
+              <div class="system-list">
+                <details name="rover-systems" open>
+                  <summary>Mobility</summary>
+                  <p>Wheels need traction on loose terrain. The suspension helps keep them in contact with the ground as the rover crosses rocks and dips.</p>
+                </details>
+                <details name="rover-systems">
+                  <summary>Electronics</summary>
+                  <p>Power and control systems connect the motors, sensors and onboard computer. Every component has to fit within the rover’s size and power limits.</p>
+                </details>
+                <details name="rover-systems">
+                  <summary>Software</summary>
+                  <p>Rover software connects operator commands and sensor readings to what the hardware actually does, from steering the wheels to reporting back on the rover’s condition.</p>
+                </details>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
     <section class="team" id="team" aria-labelledby="team-title">
       <div class="shell team-inner">
         <div>

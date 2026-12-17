@@ -22,8 +22,12 @@ GitHub Pages serves `docs/index.html` as the homepage. The empty `docs/.nojekyll
 
 ## Editing and review
 
+- **Explore the Rover** opens the interactive lava tube simulation. Move the pointer across the landscape, tap or drag horizontally, or focus the scene and use the arrow keys. Home and End take the rover to either edge. Only the area inside the current scan is visible.
+- `docs/rover-scan.js` draws the rover, landscape and illustrative tunnel network in SVG. Change `--tunnel-color` in the `.scan` rule in `docs/styles.css` to recolor all tunnel contours. The illustration contains no measured lunar data.
+- The [Hairline drawing engine](https://github.com/lucasmarkes/hairline/tree/main/skills/hairline-create) is included in `docs/vendor/` with its MIT license. No install or build is needed.
+- To update the existing MoonLab site, copy `docs/index.html`, `docs/styles.css`, `docs/rover-scan.js` and the `docs/vendor/` folder into the corresponding paths in the publishing repository. Preserve its existing `CNAME` file if present.
 - Edit page content in `docs/index.html`, styles in `docs/styles.css`, and the mobile menu in `docs/site.js`.
 - The rover images in `docs/assets/` are labeled as concept illustrations.
 - The Get Involved section links to the team’s recruitment email and Instagram account.
-- The three SVGs in `logo-options/` are alternatives for review. GitHub Pages publishes only `docs/`.
+- The SVGs in `logo-options/` are alternatives for review. Open `lunar-horizon-variations.svg` to compare the three Lunar Horizon refinements. GitHub Pages publishes only `docs/`.
 - The site loads its typefaces from Google Fonts and uses system fonts when those are unavailable.
