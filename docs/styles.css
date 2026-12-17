@@ -62,6 +62,48 @@ section[id] { scroll-margin-top: 1.25rem; }
 .mission h2 { font-size: clamp(2.7rem, 5vw, 4.7rem); }
 .mission p:not(.eyebrow) { max-width: 40rem; margin-top: .8rem; font-weight: 500; line-height: 1.5; }
 
+.scan {
+  --tunnel-color: #83eac1; /* Lava tube outlines and shading */
+  padding-block: clamp(2.5rem, 4.5vw, 5rem) 1rem;
+}
+.scan-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
+.scan-heading .eyebrow { color: var(--amber); margin-bottom: .9rem; }
+#scan-help { color: #d1d2d1; max-width: 22rem; line-height: 1.5; }
+.touch-help { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .mouse-help { display: none; }
+  .touch-help { display: inline; }
+}
+.scan-stage {
+  --hairline-plate: var(--ink);
+  --hairline-hi: var(--amber);
+  --hairline-edge: #d5d6d1;
+  --hairline-mid: #878c8e;
+  --hairline-lo: #414548;
+  --hairline-stroke: 1.1;
+  width: 100%;
+  height: clamp(20rem, min(31.2vw, 49.6svh), 32rem);
+  aspect-ratio: auto;
+  margin: 1.5rem auto 1rem;
+  cursor: ew-resize;
+  overflow: hidden;
+  outline-offset: -3px;
+}
+.scan-stage .land { --hl-edge: #adb0ac; --hl-mid: #676d70; --hl-lo: #383c3e; }
+.scan-stage .tubes {
+  --hl-edge: var(--tunnel-color);
+  --hl-mid: color-mix(in srgb, var(--tunnel-color) 62%, var(--ink));
+  --hl-lo: color-mix(in srgb, var(--tunnel-color) 33%, var(--ink));
+}
+.scan-stage .tubes .sil { stroke-width: 1.6; }
+.scan-stage .beam { --hl-mid: #b48a45; --hl-lo: #65502f; }
+@media (max-width: 850px) {
+  .scan-heading { display: grid; gap: 1rem; }
+  #scan-help { max-width: 32rem; }
+  .scan-stage { margin-block: .5rem; }
+  .scan-heading h2 { font-size: clamp(2rem, 10vw, 3rem); }
+}
+
 .rover { background: var(--paper); color: #171919; padding-block: clamp(4.1rem, 8vw, 8rem); }
 .rover .eyebrow { color: #775115; }
 .rover h2, .team h2, .involved h2 { margin-top: .9rem; }
