@@ -1,12 +1,10 @@
 /* UiS MoonLab • Common typography, interactive diagrams, team and contact. */
 @font-face{font-family:DM;src:url(fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
-@font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Space;src:url(fonts/space.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:Barlow;src:url(fonts/barlow.woff2) format("woff2");font-weight:800;font-display:swap}
 :root {
   --sans:DM, "Helvetica Neue", Arial,sans-serif;
-  --brand:Newsreader,Georgia,serif;
   --anton:Anton,Impact,sans-serif;
   --barlow:Barlow,Impact,sans-serif;
   --space:Space,Arial,sans-serif;

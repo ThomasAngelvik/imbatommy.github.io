@@ -6,8 +6,6 @@ Open [the homepage](docs/index.html) in a browser to review the site offline. Fo
 
 The static site is in `docs/`. All fonts, scripts and artwork are local. No build step is required. Keep `docs/.nojekyll` and both `CNAME` files for the existing [UiS MoonLab domain](https://uismoonlab.no/). The canonical URL and social preview in `docs/index.html` use this domain.
 
-The alternative designs in `logo-options/` are outside the published folder.
-
 ## Editing
 
 - `docs/index.html` contains the page copy, role emails, social links, and the rover drawing.
