@@ -1,0 +1,109 @@
+/* Daylight • the Traverse poster, with the original scanner and contact colour. */
+:root { --pad:clamp(1.2rem,3.6vw,4rem); --chapter:clamp(3.25rem,5.92vw,6.7rem) }
+.header-action:hover { background:var(--fire) }
+
+.hero { background:var(--black); color:var(--white) }
+.print { aspect-ratio:2.64; background:var(--page) }
+.intro { margin-inline:auto; max-width:var(--limit) }
+h1 { position:absolute; inset:1% var(--pad) auto; color:var(--red) }
+.landscape:after { content:""; position:absolute; inset:95% 0 0; background:linear-gradient(transparent,var(--black)) }
+.intro { justify-content:space-between; gap:2rem; background:var(--black); color:var(--white); padding:clamp(1.5rem,2.6vw,3rem) var(--pad) clamp(2rem,3.6vw,4.25rem) }
+.intro p { font-size:clamp(1.5rem,2.35vw,2.65rem); max-width:28ch; text-wrap:balance }
+.start { background:var(--fire); color:var(--black) }
+.start:hover { background:var(--white) }
+.mission .wrap { align-items:start }
+.mission a:hover,.work a:hover { text-decoration-color:var(--red) }
+.mission p:first-child { font-size:clamp(1.5rem,2.45vw,2.75rem) }
+.team { text-align:center }
+.work { text-align:left }
+@media(min-width:55.01rem) {
+  .inside .wrap { grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) }
+  .inside h2 { font-size:clamp(3rem,5.45vw,6.25rem) }
+  .systems { max-width:30rem }
+}
+@media(max-width:48rem){
+  .print { aspect-ratio:1.65 }
+  .landscape { width:155%; left:auto; right:-10% }
+  .intro { flex-wrap:wrap; gap:1.5rem }
+  .start { padding:.9rem 1.2rem; font-size:1.0625rem }
+}
+@media(max-width:34rem){
+  .print { aspect-ratio:1.5 }
+  .intro p { font-size:clamp(1.4rem,6.8vw,2rem) }
+}
+
+/* Let the header unfold over the poster without moving the page. */
+@media(max-width:58rem){
+  header .wrap { position:relative; z-index:4; background:var(--page) }
+  .toggle[aria-expanded=true]+nav {
+    position:absolute; inset:100% 0 auto; display:grid; grid-template-columns:1fr 1fr;
+    gap:.25rem 1.2rem; border-block:1px solid var(--line); padding:1rem var(--pad);
+    background:var(--page); box-shadow:0 1rem 1.2rem #10111218;
+  }
+  .toggle[aria-expanded=true]+nav a { font-size:1.1rem; padding-block:.65rem }
+  header:has(.toggle[aria-expanded=true]) .header-action { display:inline-flex; order:initial; margin-block:0 }
+  nav .menu-contact { display:none }
+}
+@media(min-width:58.01rem){nav .menu-contact { display:none }}
+@media(max-width:34rem){
+  header:has(.toggle[aria-expanded=true]) .header-action { display:none }
+  .toggle[aria-expanded=true]+nav .menu-contact { display:inline-flex }
+}
+@media(max-width:36rem){
+  .toggle[aria-expanded=true]+nav { grid-template-columns:1fr; padding-block:.35rem 1rem; gap:0 }
+  .toggle[aria-expanded=true]+nav a { border-bottom:1px solid var(--smoke); min-height:50px }
+  .toggle[aria-expanded=true]+nav a:last-child { border:none }
+}
+@media(min-width:58.01rem) and (max-width:66rem) {
+  nav { gap:1rem }
+  header .brand { font-size:1.45rem }
+}
+@media(min-width:48.01rem) and (max-width:64rem) {
+  .intro p { font-size:clamp(1.25rem,2.55vw,1.5rem) }
+}
+@media(max-width:48rem){
+  .print { aspect-ratio:1.83 }
+  .landscape { width:147%; right:-13% }
+  .intro { padding-block:1.6rem 2rem; gap:1.3rem }
+  .intro p { max-width:30ch }
+  .mission .wrap { gap:1.5rem }
+  .mission p:first-child { font-size:clamp(1.4rem,5.9vw,1.65rem) }
+  .inside h2 { font-size:clamp(2.15rem,11vw,4rem) }
+  .team h2 { font-size:clamp(2.5rem,12.5vw,4.6rem) }
+  .roles button,.systems button { min-height:50px }
+  .work article { gap:1rem }
+  .work p { margin-inline:auto }
+  .contact .address { margin-top:.75rem }
+  .address,.actions { gap:.6rem 1rem }
+  .copy { min-height:44px }
+  footer .wrap { padding-block:1.5rem }
+}
+@media(max-width:34rem){
+  .print { aspect-ratio:1.56 }
+  .landscape { width:183%; right:-24% }
+  .intro p { font-size:clamp(1.36rem,6.15vw,1.75rem); text-wrap:pretty }
+  .intro .start { width:100%; min-height:54px }
+  .view-switch button { min-height:50px }
+  .address a { font-size:clamp(1.05rem,4.9vw,1.35rem) }
+}
+@media(min-width:34.01rem) and (max-width:48rem){
+  .intro { flex-wrap:nowrap; gap:1.75rem }
+  .intro p { font-size:clamp(1.28rem,3.45vw,1.55rem) }
+  .start { padding:.85rem 1rem; font-size:1rem }
+}
+@media(max-width:22rem){
+  .address,.actions { gap:.4rem .75rem }
+  .actions .press { padding-inline:.9rem }
+}
+@media(min-width:55.01rem){
+  .mission .wrap { grid-template-columns:1fr 1.1fr }
+  .inside .wrap { row-gap:clamp(2rem,3vw,3.5rem) }
+  .intro p { max-width:30ch }
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .tool { transition:transform .3s ease-out }
+  .work article:hover .tool { transform:rotate(-5deg) }
+}
+.graph text { cursor:pointer }
+.scan-stage { touch-action:pan-y pinch-zoom }
+.explainer summary { padding-block:.8rem }

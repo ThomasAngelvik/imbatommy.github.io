@@ -1,0 +1,208 @@
+/* UiS MoonLab • Common typography, interactive diagrams, team and contact. */
+@font-face{font-family:DM;src:url(fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Space;src:url(fonts/space.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/barlow.woff2) format("woff2");font-weight:800;font-display:swap}
+:root {
+  --sans:DM, "Helvetica Neue", Arial,sans-serif;
+  --brand:Newsreader,Georgia,serif;
+  --anton:Anton,Impact,sans-serif;
+  --barlow:Barlow,Impact,sans-serif;
+  --space:Space,Arial,sans-serif;
+  --black:#101112; --white:#fffefd; --chalk:#f5f3ed;
+  --red:#f44320; --fire:#ff6342; --amber:#f2bb56; --mint:#83eac1;
+  --smoke:#e9eae7; --graphite:#222527; --line:#acafab;
+  --page:var(--white); --ink:var(--black); --accent:var(--red);
+  --body:var(--sans); --head:var(--anton); --heavy:400;
+  --board:#eeefec; --pencil:#272a29; --guide:#878d89; --active:#d83b16;
+  --pad:clamp(1.25rem,4vw,4.5rem); --limit:106rem;
+  --section:clamp(4.5rem,7vw,8rem);
+  --chapter:clamp(3.25rem,5.7vw,6.5rem);
+  --copy:clamp(1.1rem,1.38vw,1.5rem);
+  --lede:clamp(1.5rem,2.2vw,2.55rem);
+}
+*,:before,:after { box-sizing:border-box }
+html,body { margin:0; overflow-x:clip }
+html { scroll-behavior:smooth }
+body { background:var(--page); color:var(--ink); font:500 var(--copy)/1.45 var(--body); letter-spacing:-.018em }
+h1,h2,h3,p,figure { margin:0 }
+h1,h2,h3 { min-width:0; text-wrap:balance; overflow-wrap:break-word }
+h2 { font:var(--heavy) var(--chapter)/1.03 var(--head); text-transform:uppercase; letter-spacing:0 }
+h3 { font-size:clamp(1.45rem,2.6vw,2.85rem); line-height:1.1; letter-spacing:-.045em }
+p { text-wrap:pretty }
+img,svg { display:block; max-width:100%; height:auto }
+a,button { color:inherit; text-decoration-thickness:.08em; text-underline-offset:.2em }
+button { font:inherit; letter-spacing:inherit; border:0; padding:0; background:transparent; cursor:pointer }
+a:hover { text-decoration-thickness:.15em }
+:focus-visible { outline:3px solid currentColor; outline-offset:4px }
+[hidden] { display:none!important }
+.skip { position:fixed; z-index:15; top:.7rem; left:.7rem; background:var(--black); padding:.7rem 1rem; color:var(--white); transform:translateY(-180%) }
+.skip:not(:focus) { clip-path:inset(100%) }
+.skip:focus { transform:none; outline:3px solid var(--black); box-shadow:0 0 0 5px var(--white) }
+.wrap { max-width:var(--limit); margin-inline:auto; padding-inline:var(--pad) }
+header .wrap,footer .wrap,nav,.brand,.press,.actions,.address,.copy,.intro { display:flex; align-items:center }
+header .wrap,footer .wrap { gap:clamp(1.5rem,3.6vw,4.5rem); padding-block:1.3rem; font-weight:600; font-size:1rem }
+header .wrap { justify-content:space-between }
+nav { gap:clamp(1.5rem,3vw,3rem) }
+.brand,nav a,.toggle,.press { text-decoration:none }
+.brand { flex:none; font-size:clamp(1.6rem,2.1vw,2.1rem); min-height:44px }
+.brand img { width:7.6em; height:auto }
+nav a,.toggle,footer a,.actions a,.work a,.copy { display:inline-flex; align-items:center; min-height:44px }
+nav a:hover,.copy:hover { text-decoration:underline }
+.press { white-space:nowrap; min-height:48px; justify-content:center; gap:.8rem; padding:.75rem 1.45rem; border-radius:.18rem; background:var(--black); color:var(--white); font:700 1.0625rem/1.25 var(--sans); transition:background-color .2s,color .2s,transform .18s }
+.press:hover { background:var(--amber); color:var(--black) }
+.press:active { transform:translateY(2px) }
+.press:focus-visible { outline:3px solid var(--black); outline-offset:3px; box-shadow:0 0 0 7px var(--white) }
+.intro .press:focus-visible { outline-color:var(--white); box-shadow:0 0 0 7px var(--black) }
+.hero,.cover,.print { position:relative; isolation:isolate }
+.cover { max-width:none; margin-inline:auto; overflow:hidden }
+.mask { position:absolute; width:0; height:0 }
+h1 svg { width:100% }
+.landscape { position:absolute; bottom:0; left:0; width:100%; pointer-events:none }
+.landscape img { width:100%; clip-path:url(#ridge) }
+.intro p,.mission p:first-child,.question { font-size:var(--lede); letter-spacing:-.041em; line-height:1.16; max-width:32ch }
+.start { padding:1.05rem 1.6rem; font-size:1.14rem; flex:none }
+.mission,.team,.contact,.inside { padding-block:var(--section) }
+.mission .wrap,.contact .wrap { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--pad) }
+.mission p+p { margin-top:1em }
+.mission p,.contact p { max-width:46ch }
+
+/* One selected rover system, shown either as a graph or as a hardware drawing. */
+.inside { background:var(--board); color:var(--pencil) }
+.inside .wrap { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); grid-template-areas:"title switch" "text plot"; align-items:center; gap:clamp(2.4rem,4vw,4rem) var(--pad) }
+.inside h2 { grid-area:title }
+.view-switch { grid-area:switch; justify-self:end; display:flex; border:1.5px solid var(--pencil); position:relative; isolation:isolate; border-radius:.2rem }
+.view-switch button { min-height:48px; padding:.68rem 1.2rem; display:flex; justify-content:center; align-items:center; gap:.7rem; flex:1; white-space:nowrap; font:650 1.02rem/1.2 var(--sans); transition:color .2s,background-color .2s }
+.view-switch button:not([aria-pressed=true]):hover { background:color-mix(in srgb,var(--pencil) 10%,transparent) }
+.view-switch svg { width:22px; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.7; fill:none }
+.view-switch [aria-pressed=true] { background:var(--pencil); color:var(--board) }
+.view-switch button:focus-visible { outline-color:var(--active); z-index:2 }
+.detail { grid-area:text }
+.question { font-weight:650 }
+.systems,.roles { display:flex; position:relative; gap:clamp(.9rem,2.3vw,2.5rem); border-bottom:1px solid var(--guide) }
+.systems { margin:clamp(1rem,2vw,2rem) 0 1rem }
+.systems button,.roles button { font-weight:650; min-height:48px; font-size:clamp(1rem,1.3vw,1.38rem) }
+.systems button,.roles button { border-bottom:3px solid transparent }
+.systems button:hover,.roles button:hover { border-color:var(--guide) }
+.systems [aria-pressed=true] { border-color:var(--active) }
+.notes,.work { display:grid; align-items:start }
+.notes p { max-width:45ch }
+.notes p+p { margin-top:1em }
+.enabled .notes p,.enabled .work article { grid-area:1/1; margin:0 }
+.enabled .notes [aria-hidden=true],.enabled .work article[aria-hidden=true] { visibility:hidden; pointer-events:none }
+.figure { grid-area:plot; min-width:0; margin:0 }
+.canvas { position:relative; width:100%; aspect-ratio:1.53; isolation:isolate }
+.graph,#mechanics,.transfer { position:absolute; inset:0 }
+.graph,#mechanics { background:var(--board) }
+.graph { opacity:0 }
+#mechanics { display:grid; place-items:center }
+.drawing { width:100%; height:100%; position:absolute; inset:0; color:var(--pencil) }
+.guide { color:var(--guide) }
+.drawing [data-part] { transition:color .22s }
+.drawing .on { color:var(--active); stroke-width:2.55 }
+.drawing .on rect { fill:var(--board) }
+.annotation { display:none; stroke:var(--active); stroke-width:1.9 }
+.annotation.visible { display:inline }
+.annotation circle { fill:var(--active) }
+.annotation text { font:700 19px var(--sans); letter-spacing:-.02em; stroke:none; fill:var(--pencil) }
+.enabled .targets { cursor:pointer }
+.transfer { width:100%; height:100%; pointer-events:none; overflow:visible; z-index:2 }
+.figure figcaption { text-align:center; font:500 .96rem/1.4 var(--body); min-height:2.8em; margin:.35rem auto 0; text-wrap:balance }
+@media(hover:hover){
+  .drawing:has([data-pick="software"]:hover) [data-part="software"],
+  .drawing:has([data-pick="electronics"]:hover) [data-part="electronics"],
+  .drawing:has([data-pick="mobility"]:hover) [data-part="mobility"] { color:var(--active) }
+}
+
+/* Moon Club role picker, with each email addressed to the team. */
+.team { --tool-fill:var(--page); --sun:var(--amber); --tab-color:var(--active) }
+.roles,.work { width:100%; max-width:56rem; margin-inline:auto }
+.roles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin-block:3.5rem 2rem }
+.roles button { font-size:clamp(1rem,1.55vw,1.6rem) }
+.roles::after { content:""; position:absolute; inset:auto auto -1px 0; background:var(--tab-color); width:33.333%; height:4px; transform:translateX(var(--shift,0%)); transition:transform .34s cubic-bezier(.2,.8,.24,1.1) }
+.work { touch-action:pan-y }
+.work article { display:grid; grid-template-columns:minmax(0,24%) minmax(0,1fr); align-items:center; gap:6%; margin:1rem 0 }
+.tool { width:100%; background:var(--amber); color:var(--black); padding:6%; border-radius:50% }
+article:nth-child(2) .tool { background:var(--mint) }
+article:nth-child(3) .tool { background:var(--fire) }
+.work p { margin:.8rem 0; max-width:46ch }
+.work a,.actions a { font-weight:700; font-size:clamp(1rem,1.25vw,1.25rem) }
+.contact { background:var(--amber); color:var(--black) }
+.address,.actions { gap:.5rem 1.5rem; margin-top:1.5rem; flex-wrap:wrap }
+.address a { font-weight:650; font-size:clamp(1.1rem,1.65vw,1.7rem) }
+.copy { gap:.5rem; font-size:1rem; font-weight:550 }
+.address a,.copy { line-height:1.2 }
+.copy svg { transition:transform .2s ease }
+.copy[data-copied] svg { transform:rotate(-10deg) }
+.contact .press:hover { background:var(--white) }
+footer { color:var(--chalk); background:var(--black) }
+footer .wrap { padding-block:2rem; flex-wrap:wrap; gap:1rem 2.4rem }
+footer p { margin-right:auto; font-weight:500; font-size:.95rem }
+footer p span { display:block }
+@media(max-width:65rem) {
+  header .wrap { gap:1rem }
+  nav { gap:1.35rem }
+  header .press { font-size:1rem; padding:.65rem 1.15rem }
+  .systems,.actions { gap:1rem }
+  .view-switch button { padding-inline:.95rem }
+  .annotation text { font-size:22px }
+}
+@media(max-width:55rem) {
+  .mission .wrap,.contact .wrap { grid-template-columns:minmax(0,1fr); gap:1.75rem }
+  .mission .wrap,.inside .wrap,.team .wrap,.contact .wrap { max-width:45rem }
+  .mission p,.mission p:first-child,.contact p,.notes p,.question { max-width:55ch }
+  .inside .wrap { grid-template-columns:minmax(0,1fr); grid-template-areas:"title" "switch" "plot" "text"; gap:1.6rem }
+  .view-switch { justify-self:start }
+  .figure figcaption { min-height:1.4em }
+  .systems { margin:1rem 0 }
+  .contact .address { margin-top:.9rem }
+  .actions { margin-top:1.2rem }
+  footer .wrap { gap:.6rem 1.5rem }
+  footer p { order:3; width:100% }
+  footer .brand { margin-right:auto }
+}
+@media(max-width:48rem) {
+  :root {--chapter:clamp(2.45rem,10.8vw,4.7rem); --section:clamp(3rem,10vw,5rem)}
+}
+@media(max-width:58rem){
+  header .wrap { flex-wrap:wrap; gap:.5rem; padding-block:1rem; position:relative }
+  header { z-index:7; position:relative }
+  .brand { font-size:clamp(1.42rem,5vw,1.75rem) }
+  header nav { order:4; justify-content:space-between; flex-basis:100%; flex-wrap:wrap; gap:.8rem }
+  header .toggle { margin-left:auto; margin-right:1rem }
+  header .press { min-height:44px; padding:.55rem 1rem }
+  .toggle { gap:.5rem; font-weight:650; line-height:1 }
+  .toggle::after { content:""; width:1.1rem; height:.5rem; border-block:2px solid }
+  .toggle[aria-expanded=true]::after { height:2px; border-bottom:0 }
+  .toggle[aria-expanded=false]:not([hidden])+nav { display:none }
+}
+@media(max-width:48rem){
+  .systems { justify-content:space-between; gap:.3rem }
+  .work article { grid-template-columns:minmax(0,1fr); gap:1.25rem; text-align:center; justify-items:center }
+  .tool { width:8.35rem; padding:.65rem }
+  .roles { margin-block:1.7rem 1.85rem }
+  .canvas { aspect-ratio:1.4 }
+  .question { font-size:clamp(1.24rem,5vw,1.55rem) }
+}
+@media(max-width:34rem){
+  .view-switch { width:100% }
+  .view-switch button { font-size:1rem; padding:.55rem .35rem; gap:.4rem }
+  .view-switch svg { width:20px }
+  .annotation text { font-size:24px }
+  footer .wrap { gap:.5rem 1.5rem }
+  footer .brand { width:100% }
+  header .toggle { margin-right:0 }
+  .header-action { display:none }
+  header:has(.toggle[aria-expanded=true]) .header-action { display:inline-flex; order:5; margin-block:.6rem }
+}
+@media(max-width:22rem) {
+  .view-switch button { gap:.3rem; font-size:.93rem }
+  .view-switch svg { width:17px }
+  footer .wrap { gap:0 1rem }
+  footer a:not(.brand) { font-size:.9rem }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  *,*::before,*::after { animation:none!important; transition:none!important }
+}

@@ -3,63 +3,164 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101112">
-  <meta name="description" content="UiS MoonLab is a student organization at the University of Stavanger working on lunar rovers.">
-  <title>UiS MoonLab | Student Lunar Rover Team</title>
-  <link rel="icon" type="image/svg+xml" href="assets/horizon-orbit-icon.svg">
-  <link rel="preload" href="assets/lunar-rover.jpg" as="image" fetchpriority="high">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="site.js" defer></script>
-  <script src="vendor/hairline.js" defer></script>
-  <script src="rover-scan.js" defer></script>
+  <meta name="theme-color" content="#fffefd">
+  <title>UiS MoonLab | Student lunar rover team</title>
+  <meta name="description" content="University of Stavanger students are designing a rover to map lunar lava tubes. Try the scanner, explore the rover and find your role at UiS MoonLab.">
+  <link rel="canonical" href="https://uismoonlab.no/">
+  <meta property="og:url" content="https://uismoonlab.no/">
+  <meta property="og:title" content="UiS MoonLab">
+  <meta property="og:description" content="Explore the lunar rover project at the University of Stavanger and meet the student team behind it.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://uismoonlab.no/assets/daylight-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="UiS MoonLab emblem and lunar rover concept">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=orbit" sizes="any">
+  <link rel="apple-touch-icon" href="assets/icon.png?v=orbit" sizes="180x180">
+  <link rel="preload" as="image" href="assets/ridge.webp">
+  <link rel="stylesheet" href="assets/core.css">
+  <link rel="stylesheet" href="assets/daylight.css">
+  <link rel="stylesheet" href="assets/scanner.css">
+  <script defer src="assets/vendor/hairline.js"></script>
+  <script defer src="assets/vendor/rover-scan.js"></script>
+  <script defer src="assets/email.js"></script>
+  <script defer src="assets/vendor/anime.js"></script>
+  <script defer src="assets/ui.js"></script>
+  <script defer src="assets/vendor/echarts.js"></script>
+  <script defer src="assets/systems.js"></script>
 </head>
-<body>
+<body class="daylight" id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="header" id="top">
-    <div class="shell header-inner">
-      <a class="wordmark" href="#top" aria-label="UiS MoonLab home">
-        <img src="assets/horizon-orbit.svg" alt="" width="434" height="124">
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
-      <nav class="nav" id="site-nav" aria-label="Main navigation">
-        <a href="#mission">Mission</a>
-        <a href="#rover">Scanner</a>
-        <a href="#rover-systems">The Rover</a>
-        <a href="#team">Team</a>
-        <a class="nav-cta" href="#get-involved">Join the team</a>
-      </nav>
+  <header>
+      <div class="wrap">
+        <a href="#top" class="brand" aria-label="UiS MoonLab home"><img src="assets/horizon-orbit-ink.svg" width="607" height="108" alt="UiS MoonLab"></a>
+        <button class="toggle" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+        <nav id="menu" aria-label="Site navigation">
+          <a href="#mission">Mission</a>
+          <a href="#rover">Inside the rover</a>
+          <a href="#scanner">Scanner</a>
+          <a href="#team">Join the team</a>
+          <a class="menu-contact" href="#contact">Get in touch</a>
+        </nav>
+        <a class="press header-action" href="#contact">Get in touch</a>
+      </div>
+    </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-label="UiS MoonLab">
+      <svg width="0" height="0" aria-hidden="true" class="mask" focusable="false"><defs>
+      <clipPath id="ridge" clipPathUnits="objectBoundingBox"><path transform="scale(.00046040516 .00138121547)" d="M0 451 12 451 35 446 63 446 103 453 113 453 118 451 140 452 181 444 194 438 203 437 209 433 225 428 251 414 281 411 289 408 301 407 310 403 315 404 316 406 334 405 340 408 346 408 363 413 397 416 405 415 409 412 419 411 438 403 523 395 542 390 553 385 586 382 632 385 652 388 664 392 703 390 739 399 810 404 906 419 967 418 1002 411 1013 411 1035 407 1049 401 1088 398 1134 401 1171 411 1218 414 1226 416 1255 416 1262 411 1269 410 1271 408 1307 402 1325 407 1339 421 1342 417 1341 401 1338 400 1338 395 1334 395 1330 389 1331 373 1335 370 1350 370 1361 375 1363 378 1363 373 1366 372 1364 369 1360 368 1359 347 1348 344 1346 338 1344 337 1343 327 1328 325 1318 327 1318 324 1316 323 1305 323 1303 325 1296 326 1294 324 1296 321 1288 322 1288 320 1283 319 1267 318 1266 309 1280 307 1279 302 1281 301 1287 301 1287 306 1300 305 1323 301 1321 299 1322 296 1328 296 1329 300 1335 300 1390 292 1392 290 1399 291 1427 286 1466 282 1484 278 1508 276 1516 274 1516 270 1522 270 1522 274 1533 274 1534 272 1539 271 1540 220 1538 74 1537 59 1535 56 1536 53 1540 53 1541 56 1539 68 1542 258 1544 271 1546 270 1546 265 1549 266 1549 271 1551 271 1564 268 1563 264 1567 263 1570 265 1568 268 1584 269 1585 266 1588 266 1588 270 1659 276 1658 267 1660 263 1660 255 1668 252 1669 250 1669 204 1667 202 1667 196 1664 195 1665 190 1663 189 1661 191 1662 193 1658 191 1659 182 1665 184 1668 177 1667 171 1665 170 1666 164 1659 167 1658 164 1660 164 1660 162 1657 163 1652 159 1651 150 1635 149 1635 140 1624 139 1623 127 1626 124 1634 123 1637 115 1653 113 1658 113 1662 116 1710 116 1733 118 1732 148 1726 148 1729 142 1722 145 1723 147 1718 148 1730 150 1696 150 1697 160 1684 162 1687 165 1687 169 1684 169 1684 165 1683 169 1681 169 1683 172 1681 173 1681 181 1679 184 1683 185 1684 188 1685 184 1683 184 1683 182 1688 183 1689 190 1687 191 1687 194 1685 194 1685 190 1682 189 1684 195 1681 195 1679 199 1682 201 1682 203 1679 203 1679 254 1681 254 1680 265 1683 269 1679 278 1685 277 1685 265 1682 265 1684 263 1685 256 1684 253 1680 253 1680 251 1684 250 1689 254 1692 264 1691 270 1689 263 1687 264 1687 280 1697 280 1697 276 1703 276 1702 280 1706 281 1707 285 1715 285 1714 282 1719 281 1724 283 1724 286 1735 288 1772 291 1776 290 1771 289 1772 287 1779 287 1779 292 1792 293 1792 300 1777 302 1773 308 1763 308 1762 305 1759 305 1751 307 1750 310 1747 308 1733 310 1735 315 1738 315 1738 325 1736 326 1734 334 1729 338 1718 338 1716 335 1714 335 1714 337 1710 336 1708 339 1706 337 1704 338 1705 336 1699 335 1689 337 1690 343 1685 344 1674 355 1673 359 1670 361 1670 365 1680 363 1686 356 1690 356 1692 360 1684 365 1679 364 1674 366 1674 372 1672 372 1670 368 1670 377 1688 372 1694 372 1700 370 1701 368 1706 369 1707 361 1722 363 1727 359 1736 357 1738 354 1743 355 1745 353 1749 354 1746 357 1752 357 1753 362 1756 365 1757 360 1753 357 1756 353 1772 348 1776 349 1778 347 1790 344 1805 343 1823 349 1832 358 1834 358 1839 368 1842 369 1842 373 1848 385 1848 393 1850 395 1856 394 1858 389 1862 386 1867 386 1874 391 1877 389 1879 389 1879 391 1886 391 1889 389 1903 389 1914 385 1918 386 1921 383 1928 384 1932 380 1942 382 1945 380 1957 381 1976 378 1980 375 1984 375 1994 368 2000 369 2004 373 2006 373 2006 371 2011 373 2014 371 2026 371 2028 369 2032 370 2036 367 2042 366 2050 359 2056 360 2059 363 2065 363 2074 359 2080 359 2080 357 2088 354 2091 354 2094 358 2108 359 2113 357 2118 358 2122 356 2138 355 2140 353 2145 353 2152 348 2155 350 2172 349V724H0ZM1349 398 1360 400 1365 402 1375 402 1384 397 1401 398 1443 404 1414 412 1393 419 1355 420ZM1448 404 1464 405 1474 407 1480 412 1498 416 1498 419 1470 419 1458 409ZM1673 402 1692 399 1696 390 1718 390 1731 386 1734 406 1721 406 1710 407 1695 406 1674 411ZM1734 385 1741 380 1744 384 1742 390ZM1347 329 1359 333 1359 345 1350 343 1346 338ZM1718 319 1725 319 1725 327 1731 328 1731 333 1724 336 1718 336ZM1685 257 1689 265 1686 276 1684 277ZM1659 261 1663 256 1663 277 1659 277Z" clip-rule="evenodd"/></clipPath>
+    </defs></svg>
+      <div class="cover">
+        <div class="print"><h1><svg viewBox="0 0 1330 275" role="img" aria-label="MoonLab" fill="currentColor" fill-rule="evenodd">
+          <path d="M0 271V4h87l30 144L147 4h85v267h-63V104l-35 167H97L63 104v167Z"/>
+          <path id="o" d="M244 91q0-91 95-91t95 91v93q0 91-95 91t-95-91ZM314 82v111q0 25 25 25t25-25V82q0-25-25-25t-25 25Z"/>
+          <use href="#o" x="202"/>
+          <path d="M648 271V4h70l59 140V4h64v267h-67l-62-143v143Z"/>
+          <path d="M856 271V4h70v208h57v59Z"/>
+          <path d="M988 271l50-267h80l50 267h-61l-8-47h-43l-8 47ZM1062 168h32l-16-102Z"/>
+          <path d="M1170 271V4h94q66 0 66 64v10q0 39-33 53 33 12 33 55v19q0 66-69 66Zm64-159h13q20 0 20-21V78q0-20-20-20h-13Zm0 105h15q20 0 20-22v-13q0-22-20-22h-15Z"/>
+        </svg></h1>
+          <div class="landscape"><img src="assets/ridge.webp" width="2172" height="724" alt="Concept illustration of a solar-powered rover crossing a rocky lunar ridge" fetchpriority="high"></div></div>
+        <div class="intro">
+          <p>We’re UiS students designing a rover to map the Moon’s lava tubes.</p>
+          <a class="press start" href="#scanner"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 9V3h6m10 0h6v6M2 17v6h6m10 0h6v-6M0 13h26"/></svg>Drive the rover</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mission" id="mission">
+      <div class="wrap">
+        <h2>Why lava tubes?</h2>
+      <div>
+        <p>As lava cools, its surface hardens into rock. The lava underneath can drain away, leaving a tunnel.</p>
+        <p>At the University of Stavanger, we’re designing a rover to map these hidden passages from the surface. We want it to be the first Norwegian rover to operate on the Moon.</p>
+        <p>Our first goal is to compete in Norway’s lunar robotics competition, the <a href="https://www.norwegianspacecluster.no/look">LOOK Challenge</a>.</p>
+      </div>
     </div>
-  </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-art" aria-hidden="true"></div>
-      <div class="shell hero-inner">
-        <div class="hero-content">
-          <p class="eyebrow"><span class="line" aria-hidden="true"></span> University of Stavanger</p>
-          <h1 id="hero-title">Building for<br><em>the Moon.</em></h1>
-          <p class="hero-description">We’re UiS MoonLab. Our student team is designing a rover to map lava tubes beneath the Moon’s surface.</p>
-          <div class="actions">
-            <a class="button button-primary" href="#rover"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M2 12h20"/></svg> Try the scanner</a>
-            <a class="hero-join" href="#get-involved">Join the team</a>
+    </section>
+
+    <section class="inside" id="rover" aria-labelledby="rover-title">
+      <div class="wrap">
+        <h2 id="rover-title">Inside the rover</h2>
+        <div class="view-switch" hidden aria-label="Rover view" role="group">
+          <button data-view="network" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="13" r="3"/><circle cx="16" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="m8 11 5.5-4.5M8 14l8 4M17 8l1.5 8"/></svg>Connections</button>
+          <button data-view="rover" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M3 9h17v5H3zm10 0V4h4M7 14v1m9-1v1M17 2h4v4h-4Z"/></svg>Schematic</button>
+        </div>
+        <div class="detail">
+          <p class="question">What happens when the operator sends a steering command?</p>
+          <div class="systems" hidden role="group" aria-label="Rover system">
+            <button data-system="software" aria-pressed="true">Software</button>
+            <button data-system="electronics" aria-pressed="false">Electronics</button>
+            <button data-system="mobility" aria-pressed="false">Mobility</button>
+          </div>
+          <div class="notes" aria-live="polite">
+            <p data-note="software">The onboard computer translates steering commands into instructions for the motors. It also sends sensor readings back to the operator.</p>
+            <p data-note="electronics">Control circuits carry the instructions to the motor drivers. The computer, sensors and motors all share a limited supply of power.</p>
+            <p data-note="mobility">The motors turn the wheels. As one wheel climbs a rock, the suspension helps the others keep their grip on loose soil.</p>
           </div>
         </div>
-        <p class="art-credit">Lunar rover concept illustration</p>
+        <figure class="figure">
+          <div class="canvas">
+            <div class="diagram" id="mechanics" aria-hidden="true">
+              <svg viewBox="0 0 600 420" class="drawing diagram" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Side elevation of a rover concept with motors, control computer and suspension.">
+          <defs>
+            <g id="tyre">
+              <circle r="58" fill="var(--board)"/><circle r="51" stroke-dasharray="2.3 4.4" stroke-width="9"/>
+              <circle r="45"/><circle r="39"/><circle r="14"/><circle r="9"/>
+              <path transform="rotate(0)" d="M-3 14l-6 24m12-24 6 24"/><path transform="rotate(36)" d="M-3 14l-6 24m12-24 6 24"/><path transform="rotate(72)" d="M-3 14l-6 24m12-24 6 24"/><path transform="rotate(108)" d="M-3 14l-6 24m12-24 6 24"/><path transform="rotate(144)" d="M-3 14l-6 24m12-24 6 24"/><path transform="rotate(180)" d="M-3 14l-6 24m12-24 6 24"/><path transform="rotate(216)" d="M-3 14l-6 24m12-24 6 24"/><path transform="rotate(252)" d="M-3 14l-6 24m12-24 6 24"/><path transform="rotate(288)" d="M-3 14l-6 24m12-24 6 24"/><path transform="rotate(324)" d="M-3 14l-6 24m12-24 6 24"/>
+            </g>
+            <g id="aperture"><circle r="13"/><circle r="9"/><circle r="4" fill="currentColor"/></g>
+          </defs>
+          <g class="guide" stroke-width=".8" stroke-dasharray="3 6"><path d="M20 360H580M20 302H580M20 163H580M20 42H580M113 140v237m354-357v360M300 140v237"/><circle cx="300" cy="210" r="196"/></g>
+          <g>
+            <path d="M99 161h412v12H99zM120 173l20 58h299l37-58M155 231v15h231v-15M103 157h404M218 111h44v46h-44zM228 111v46m24-46v46M126 156V57m7 99V89"/>
+            <path d="M402 156v-13h75v13m-55-13V75h24v68m-17 0V76m-14 0h38v-9h-38Z"/>
+            <rect x="383" y="18" width="102" height="49" rx="9"/>
+            <use href="#aperture" x="406" y="42"/><use href="#aperture" x="461" y="42"/>
+            <path d="M428 30h12m-12 6h12m-12 6h12M148 184h21v36h-21zm-4 5h30m-30 7h30m-30 7h30m-30 7h30"/>
+            <path d="M114 162v10"/><path d="M139 162v10"/><path d="M164 162v10"/><path d="M189 162v10"/><path d="M214 162v10"/><path d="M239 162v10"/><path d="M264 162v10"/><path d="M289 162v10"/><path d="M314 162v10"/><path d="M339 162v10"/><path d="M364 162v10"/><path d="M389 162v10"/><path d="M414 162v10"/><path d="M439 162v10"/><path d="M464 162v10"/><path d="M489 162v10"/>
+          </g>
+          <g data-part="software">
+            <rect x="276" y="181" width="78" height="43" rx="4"/><path d="M287 190h20v23h-20zM318 190h23m-23 7h23m-23 7h23m-23 7h23"/>
+            <path d="M315 181V98h107m24 0h44V43h-5M276 202H183" stroke-dasharray="5 4"/>
+          </g>
+          <g data-part="electronics">
+            <rect x="182" y="181" width="84" height="43" rx="5"/>
+            <path d="M190 189h68v26h-68zM196 201h9m-5-5v10m41-5h10M224 224v33h-62l-48 46M224 257h121l121 46m-166-46v43"/>
+          </g>
+          <g data-part="mobility">
+            <path d="M101 296 189 215h39l79 81-13 14-76-76h-21l-78 76Zm165-79 50-14h74l86 90-16 15-77-83h-66L275 241Z" fill="var(--board)"/>
+            <circle cx="207" cy="225" r="16" fill="var(--board)"/><circle cx="207" cy="225" r="8"/>
+            <use href="#tyre" x="113" y="302"/><use href="#tyre" x="300" y="302"/><use href="#tyre" x="467" y="302"/>
+          </g>
+          <g class="annotation" data-callout="software">
+            <path d="M153 84H280L297 106V201"/><circle cx="297" cy="201" r="5"/>
+            <text x="152" y="70">Onboard computer</text>
+          </g>
+          <g class="annotation" data-callout="electronics">
+            <path d="M153 84H208L224 102V200"/><circle cx="224" cy="200" r="5"/>
+            <text x="152" y="70">Power supply</text>
+          </g>
+          <g class="annotation" data-callout="mobility">
+            <path d="M153 84H170L188 104V198L207 225"/><circle cx="207" cy="225" r="5"/>
+            <text x="152" y="70">Suspension</text>
+          </g>
+          <g class="targets" stroke="none" fill="transparent" aria-hidden="true">
+            <path data-pick="software" d="M267 174H369V241H267Z M378 6H499V80H378Z M405 80H468V157H405Z"/>
+            <path data-pick="electronics" d="M172 174H267V241H172Z"/>
+            <path data-pick="mobility" d="M50 240H530V366H50Z M369 195H432V240H369Z"/>
+          </g>
+          </svg>
+            </div>
+            <div class="graph" role="img" aria-label="A steering command travels from the operator through software and electronics to the motors and wheels. Sensors report back through the computer."></div>
+            <svg class="transfer" viewBox="0 0 600 420" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <figcaption></figcaption>
+        </figure>
       </div>
     </section>
-    <section class="mission" id="mission" aria-labelledby="mission-title">
-      <div class="shell mission-inner">
-        <p class="eyebrow"><span class="line" aria-hidden="true"></span> Our mission</p>
-        <div>
-          <h2 id="mission-title">From Stavanger to the Moon.</h2>
-          <p>Our first goal is to take part in the <a class="inline-link" href="https://www.norwegianspacecluster.no/look">LOOK Challenge</a>, Norway’s lunar robotics competition. Our long-term goal is to build the first Norwegian rover to operate on the Moon and use it to map what lies beneath the lunar surface.</p>
-        </div>
-      </div>
-    </section>
-    <div id="rover">
-      <section class="scan" aria-labelledby="scan-title" hidden>
+
+    <section id="scanner" class="scan" aria-labelledby="scan-title" hidden>
         <div class="scan-frame">
           <div class="shell scan-heading">
             <div>
@@ -82,101 +183,59 @@
           <p>This simulation uses an imagined tunnel network.</p></details>
         </div>
       </section>
-      <section class="rover" id="rover-systems" aria-labelledby="rover-title">
-        <div class="shell">
-          <p class="eyebrow"><span class="line" aria-hidden="true"></span> The rover</p>
-          <h2 id="rover-title">Made for rough ground.</h2>
-          <div class="rover-grid">
-            <figure class="rover-figure">
-              <div class="wheel-image">
-                <img src="assets/rover-wheel.jpg" alt="Concept illustration of a mesh rover wheel and its suspension" width="1200" height="900" loading="lazy">
-                <button class="inspect button" hidden aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg> Inspect wheel</button>
-              </div>
-              <figcaption>Rover wheel and suspension concept</figcaption>
-            </figure>
-            <div class="rover-details">
-              <p class="section-intro">Loose dust, rocks and steep slopes change how a rover needs to move. Explore three systems that help it get around.</p>
-              <div class="system-list">
-                <details name="rover-systems" open>
-                  <summary>Mobility</summary>
-                  <p>Wheels need traction on loose terrain. The suspension helps keep them in contact with the ground as the rover crosses rocks and dips.</p>
-                </details>
-                <details name="rover-systems">
-                  <summary>Electronics</summary>
-                  <p>Power and control systems connect the motors, sensors and onboard computer. Every component has to fit within the rover’s size and power limits.</p>
-                </details>
-                <details name="rover-systems">
-                  <summary>Software</summary>
-                  <p>Rover software connects operator commands and sensor readings to what the hardware actually does, from steering the wheels to reporting back on the rover’s condition.</p>
-                </details>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-    <section class="team" id="team" aria-labelledby="team-title">
-      <div class="shell team-inner">
-        <div>
-          <p class="eyebrow"><span class="line" aria-hidden="true"></span> The team</p>
-          <h2 id="team-title">One rover.<br>Many ways to help.</h2>
-        </div>
-        <div class="team-roles">
-          <div><h3>Mechanical design</h3><p>Design parts, prototype assemblies and work through how they fit together.</p></div>
-          <div><h3>Electronics and software</h3><p>Connect the hardware, write control code and test how the systems work together.</p></div>
-          <div><h3>Project and outreach</h3><p>Coordinate the build, document progress and share the work with the UiS community.</p></div>
-        </div>
+
+    <section class="team" id="team">
+      <div class="wrap">
+        <h2>Where would you pitch in?</h2>
+      <div class="roles" hidden role="group" aria-label="Choose an interest">
+        <button aria-pressed="true">Building</button><button aria-pressed="false">Controls</button><button aria-pressed="false">Outreach</button>
       </div>
+      <div class="work" aria-live="polite">
+        <article>
+          <svg class="tool" viewBox="0 0 144 144" aria-hidden="true" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><g transform="rotate(10 75 70)"><path fill="var(--tool-fill)" d="M107 28q-36-6-34 32l-48 38q-16 21 9 26 7 1 14-8l39-46q37 7 37-29l-22 16-11-2-4-12Z"/><path d="M40 105l34-35m27-1q15-3 16-13"/><circle cx="34" cy="111" r="4"/><path d="m46 30 6 10m-23 3 9 8m-17 8 12 2m73 39 12 9m-20 0 4 12"/></g></svg>
+          <div><h3>Mechanical design</h3>
+            <p>How do you keep a wheel on the ground when the next one hits a rock? Sketch a suspension arm, build a prototype and see how the parts move together.</p>
+            <a href="mailto:t.angelvik@stud.uis.no?subject=Joining%20UiS%20MoonLab%20in%20mechanical%20design">Email us about this role</a>
+          </div>
+        </article>
+        <article>
+          <svg class="tool" viewBox="0 0 144 144" aria-hidden="true" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><g transform="rotate(-13 70 70)"><path d="M50 21v18m22-18v18m22-18v18m-44 67v18m22-18v18m22-18v18M20 50h18m-18 22h18m-18 22h18m67-44h18m-18 22h18m-18 22h18"/><rect x="34" y="34" width="75" height="75" rx="12" fill="var(--tool-fill)"/><path d="M46 46h50v50H46Z"/><path d="m76 55-16 19h11l-3 15 16-20H73Z" fill="var(--sun)"/></g></svg>
+          <div><h3>Electronics and software</h3>
+            <p>Help power the motors, connect the sensors and write code that turns a steering command into movement. Test what the rover reports back to its operator.</p>
+            <a href="mailto:t.angelvik@stud.uis.no?subject=Joining%20UiS%20MoonLab%20in%20electronics%20and%20software">Email us about this role</a>
+          </div>
+        </article>
+        <article>
+          <svg class="tool" viewBox="0 0 144 144" aria-hidden="true" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><g transform="rotate(-15 70 72)"><path d="m34 59 75-29v71L34 81Z" fill="var(--tool-fill)"/><path d="M34 59q-20 10 0 22m14 5 4 25q7 10 16 1L63 90m42-58 1 66M53 53l-1 30m69-37 9-7m-10 24 13 1m-13 15 11 7"/></g></svg>
+          <div><h3>Project and outreach</h3>
+            <p>Coordinate build sessions, keep track of what changed between tests and help other students at UiS follow the rover’s progress.</p>
+            <a href="mailto:t.angelvik@stud.uis.no?subject=Joining%20UiS%20MoonLab%20in%20project%20and%20outreach">Email us about this role</a>
+          </div>
+        </article>
+      </div>
+    </div>
     </section>
-    <section class="involved" id="get-involved" aria-labelledby="involved-title">
-      <div class="shell involved-inner">
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div><h2>Say hello!</h2><div class="address">
+          <a href="mailto:t.angelvik@stud.uis.no">t.angelvik@stud.uis.no</a>
+          <button class="copy" aria-live="polite" type="button" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2"/></svg><span aria-live="polite">Copy email</span></button>
+        </div></div>
         <div>
-          <p class="eyebrow"><span class="line" aria-hidden="true"></span> Get involved</p>
-          <h2 id="involved-title">Help build what’s next.</h2>
-        </div>
-        <div class="involved-options">
-          <div class="paths" hidden role="group" aria-label="Contact reason">
-            <button data-interest="join" aria-pressed="true">Join as a student</button>
-            <button data-interest="support" aria-pressed="false">Collaborate</button>
-          </div>
-          <p id="pitch">Tell us what you study and which part of the rover project you’d like to work on.</p>
-          <div class="mail-actions">
-            <a id="mail" class="button button-dark" href="mailto:t.angelvik@stud.uis.no?subject=Joining%20UiS%20MoonLab">Email the team</a>
-            <button id="copy" hidden class="button"><span class="swap"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V3h12v2"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span><span aria-live="polite">Copy email</span></button>
-          </div>
-          <span id="email-address">t.angelvik@stud.uis.no</span>
-          <p class="social-links"><a class="inline-link" href="https://www.instagram.com/uis_moonlab/">Follow @uis_moonlab on Instagram</a></p>
+          <p>Tell us what you study and what you’d like to try. If you have a collaboration in mind, we’d love to hear about that too.</p>
+          <div class="actions"><a class="press" href="mailto:t.angelvik@stud.uis.no?subject=Joining%20UiS%20MoonLab">Join MoonLab</a><a href="mailto:t.angelvik@stud.uis.no?subject=Collaborating%20with%20UiS%20MoonLab">Collaborate with us</a></div>
         </div>
       </div>
     </section>
   </main>
-  <footer class="footer">
-    <div class="shell footer-inner">
-      <a class="wordmark" href="#top" aria-label="UiS MoonLab, back to top">
-        <img src="assets/horizon-orbit.svg" alt="" width="434" height="124">
-      </a>
-      <p>University of Stavanger · Stavanger, Norway</p>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="https://www.instagram.com/uis_moonlab/">Instagram</a>
+  <footer>
+      <div class="wrap">
+        <a href="#top" class="brand" aria-label="UiS MoonLab home"><img src="assets/horizon-orbit-paper.svg" width="607" height="108" alt="UiS MoonLab"></a>
+        <p>University of Stavanger<span>Stavanger, Norway</span></p>
+        <a href="https://www.instagram.com/uis_moonlab/">@uis_moonlab on Instagram</a>
         <a href="#top">Back to top</a>
-      </nav>
-    </div>
-  </footer>
-
-  <dialog id="wheel" aria-labelledby="wheel-heading">
-    <button class="dismiss" aria-label="Close wheel view" autofocus><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
-    <div class="closeup">
-      <img src="assets/rover-wheel.jpg" alt="Concept wheel showing the woven mesh, central hub and suspension spring">
-      <div class="markers" role="group" aria-label="Wheel components">
-        <button aria-label="Mesh tread" aria-pressed="true">1</button>
-        <button aria-label="Wheel hub" aria-pressed="false">2</button>
-        <button aria-label="Suspension" aria-pressed="false">3</button>
       </div>
-    </div>
-    <div class="part-info" aria-live="polite">
-      <div><p class="eyebrow">Wheel concept</p><h2 id="wheel-heading">Mesh tread</h2></div>
-      <p id="part-text">The woven metal surface can flex against uneven ground. Raised strips across the tread help the wheel grip loose soil.</p>
-    </div>
-  </dialog>
+    </footer>
 </body>
 </html>
