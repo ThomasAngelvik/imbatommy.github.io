@@ -36,38 +36,54 @@
 .scan {
   --tunnel-color: var(--mint); /* Lava tube outlines and shading */
 }
-.scan-frame {
-  --terrain-height: clamp(20rem, min(31.2vw, 49.6svh), 32rem);
-  --heading-height: clamp(2.64rem, 5.28vw, 5.632rem);
-  min-height: calc(.7 * (var(--terrain-height) + var(--heading-height) + clamp(2.5rem, 4.5vw, 5rem) + 5.58rem) - 45px);
-  display: flex;
-  flex-direction: column;
-  padding-top: clamp(1.25rem, 2vw, 2rem);
-}
-.scan-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
-.scan-heading .eyebrow { color: var(--amber); margin-bottom: .4rem; }
-.scan-heading h2 { font-size: clamp(2.5rem, 4.2vw, 4.25rem); }
-#scan-help { color: var(--scan-help); max-width: 22rem; line-height: 1.5; }
-.touch-help { display: none; }
-@media (hover: none), (pointer: coarse) {
-  .mouse-help { display: none; }
-  .touch-help { display: inline; }
-}
+.scan-frame { padding-top:clamp(1.25rem,2vw,2rem) }
+.scan-heading .eyebrow { color:var(--amber); margin-bottom:.4rem }
+.scan-heading h2 { font-size:clamp(2.5rem,4.2vw,4.25rem) }
 .scan-stage {
-  --hairline-plate: var(--ink);
-  --hairline-hi: var(--amber);
-  --hairline-edge: var(--rover-edge);
-  --hairline-mid: var(--rover-mid);
-  --hairline-lo: var(--rover-lo);
-  --hairline-stroke: .95;
-  width: 100%;
-  flex: 1 0 11rem;
-  aspect-ratio: auto;
-  margin: .625rem auto .25rem;
-  cursor: ew-resize;
-  overflow: hidden;
-  outline-offset: -3px;
+  --hairline-plate:var(--ink);
+  --hairline-hi:var(--amber);
+  --hairline-edge:var(--rover-edge);
+  --hairline-mid:var(--rover-mid);
+  --hairline-lo:var(--rover-lo);
+  --hairline-stroke:.95;
+  width:100%; height:clamp(16rem,min(25.5vw,45svh),29rem);
+  aspect-ratio:auto; margin:1rem auto .25rem;
+  overflow:hidden; outline-offset:-3px
 }
+.scan-stage:not([role="slider"]) .survey { visibility:hidden }
+.scan-stage[role="slider"] { cursor:ew-resize }
+.scan-start:disabled { pointer-events:none }
+.scan-start {
+  position:absolute; left:50%; transform:translateX(-50%);
+  min-width:46px; min-height:46px; color:var(--amber);
+  display:flex; justify-content:center
+}
+.scan-start span {
+  position:absolute; top:calc(100% + clamp(2.3rem,4vw,4rem));
+  white-space:nowrap; font:600 clamp(.91rem,1.23vw,1.25rem)/1.35 var(--space);
+  color:var(--scan-paper); pointer-events:none
+}
+.scan-start span::before {
+  content:""; position:absolute; bottom:calc(100% + .48rem); left:50%;
+  transform:translateX(-50%); width:16px; height:clamp(1.3rem,2.65vw,2.65rem);
+  background:var(--amber);
+  clip-path:polygon(50% 0,100% 7px,92% 8.5px,56% 3.5px,56% 100%,44% 100%,44% 3.5px,8% 8.5px,0 7px)
+}
+.scan-stage[role="slider"]:focus-visible { outline-offset:-3px }
+.scan-start:is(:hover,:focus-visible) span { color:var(--amber) }
+.scan-stage:has(.scan-start:is(:hover,:focus-visible)) .scan-rover { --hl-edge:var(--amber) }
+
+/* Warm panels, dark windows and exposed running gear. */
+.scan-rover .enamel { fill:var(--scan-paper); stroke:var(--scan-paper) }
+.scan-rover .metal { fill:#383b3a; stroke:var(--hl-edge) }
+.scan-rover .window,.scan-rover .vents { fill:var(--ink); stroke:var(--ink) }
+.scan-rover .antenna { stroke:var(--hl-edge); stroke-width:1.4 }
+.scan-rover .linkage { stroke:var(--rover-edge); stroke-width:2.9 }
+.scan-rover .stripe { stroke:var(--amber); stroke-width:2.3 }
+.scan-rover .hub { fill:var(--amber); stroke:none }
+.scan-rover .tire { fill:#141516; stroke:var(--hl-edge); stroke-width:1.6 }
+.scan-rover .spokes { stroke:var(--rover-mid); stroke-width:1.2 }
+.scan-rover .rim { stroke:var(--hl-edge) }
 .scan-stage .land { --hl-edge: var(--ridge-edge); --hl-mid: var(--ridge-mid); --hl-lo: var(--ridge-lo); }
 .scan-stage .tubes {
   --hl-edge: var(--tunnel-color);
@@ -76,23 +92,31 @@
 }
 .scan-stage .tubes .sil { stroke-width: 1.3; }
 .scan-stage .beam { --hl-mid: var(--beam-mid); --hl-lo: var(--beam-lo); }
-@media (max-width: 850px) {
-  .scan-frame {
-    min-height: calc(.7 * (26.58rem + clamp(1.76rem, 8.8vw, 2.64rem)) - 45px);
-    padding-top: 1rem;
-  }
-  #scan-help { font-size: .9rem; }
-  .scan-heading { display: grid; gap: .45rem; }
-  .scan-heading .eyebrow { display: none; }
-  .scan-heading .key { margin-top: .12rem; }
-  .scan-stage { flex-basis: 9rem; --hairline-stroke: .8; }
-  #scan-help { max-width: 32rem; }
-  .scan-stage { margin-block: .25rem; }
-  .scan-heading h2 { font-size: clamp(1.85rem, 9vw, 2.5rem); }
+.scan-key {
+  display:flex; align-items:center; justify-content:space-between;
+  min-height:3rem; font-size:.94rem; color:var(--scan-help)
 }
-
-/* Scanner */
-.scan-key { max-width:22rem; }
+.scan-key .key { margin-left:auto; color:var(--paper) }
+.touch-help { display:none }
+@media (hover:none), (pointer:coarse) {
+  .mouse-help { display:none }
+  .touch-help { display:inline }
+}
+@media (max-width:850px) {
+  .scan-frame { padding-top:1.25rem }
+  .scan-heading .eyebrow { display:none }
+  .scan-heading h2 { font-size:clamp(1.85rem,9vw,2.5rem) }
+  .scan-stage { --hairline-stroke:.8; height:clamp(14.5rem,42vw,17rem); margin-top:.8rem }
+  .scan-key { font-size:.85rem }
+}
+@media (max-width:640px) {
+  .scan-key { min-height:3.5rem; flex-direction:column; align-items:start; justify-content:center; padding-bottom:.45rem }
+  .scan-key .key { margin-left:0; gap:1.1rem; font-size:.84rem }
+  .scan-key #scan-help { font-size:.8rem }
+  .scan-rover .spokes { stroke-width:.75 }
+  .scan-rover .tire { stroke-width:1.1 }
+  .scan-rover .linkage { stroke-width:1.9 }
+}
 .key,.key span {display:flex;align-items:center;gap:.55rem;}
 .key {margin-top:.25rem; gap:1.4rem; color:var(--paper);font-size:.9rem;}
 .key span:before {content:"";width:1.65rem;border-top:2px dashed var(--amber);}

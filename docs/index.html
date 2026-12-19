@@ -170,14 +170,16 @@
               <p class="eyebrow"><span class="line" aria-hidden="true"></span> Rover simulation</p>
               <h2 id="scan-title">Scan for lava tubes.</h2>
             </div>
-            <div class="scan-key">
-              <p id="scan-help"><span class="mouse-help">Move your cursor or use the arrow keys.</span><span class="touch-help">Drag to move the rover.</span></p>
-              <div class="key"><span>Scan beam</span><span>Lava tubes</span></div>
-            </div>
           </div>
-          <div class="scan-stage" data-hairline data-hairline-theme="dark" role="slider" tabindex="0"
-               aria-label="Rover position" aria-describedby="scan-help" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="scan-stage" data-hairline data-hairline-theme="dark">
             <svg aria-hidden="true" focusable="false"></svg>
+            <button type="button" class="scan-start">
+              <span>Press the rover to start scanning</span>
+            </button>
+          </div>
+          <div class="shell scan-key">
+            <p id="scan-help" hidden><span class="mouse-help">Move your cursor or use the arrow keys.</span><span class="touch-help">Drag to move the rover.</span></p>
+            <div class="key"><span>Scan beam</span><span>Lava tubes</span></div>
           </div>
         </div>
         <div class="explainer shell">
