@@ -27,6 +27,7 @@
 
   // Moon Club's role picker. Keep the block steady even with unequal copy lengths.
   const team = document.querySelector('.team');
+  if (!team) return;
   const roles = team.querySelector('.roles');
   const work = team.querySelector('.work');
   const articles = [...work.children];

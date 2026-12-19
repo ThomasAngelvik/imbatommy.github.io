@@ -1,0 +1,171 @@
+nav [aria-current="page"] { text-decoration:underline var(--red) 3px; text-underline-offset:.35em }
+@media(min-width:58.01rem) and (max-width:73rem){
+  header .wrap { gap:.8rem }
+  nav { gap:1.5vw }
+  header .brand { font-size:1.45rem }
+  header .press { padding-inline:1rem }
+}
+/* Ridge run. Each logo's data-class controls its size and placement. */
+.sponsor-credit { container-type:inline-size }
+.sponsor-credit > a {
+  display:grid; align-items:center; grid-template-columns:auto auto minmax(0,1fr) auto;
+  grid-template-areas:"label logos ridge link";
+  gap:1rem clamp(1.5rem,3vw,3.75rem);
+  border-top:1px solid var(--line); padding-block:clamp(1.6rem,2.6vw,3rem);
+  text-decoration:none; font-size:clamp(1rem,1.3vw,1.4rem)
+}
+.credit-label { grid-area:label; color:#515452 }
+.credit-link {
+  grid-area:link; justify-self:end; display:flex; align-items:center; gap:.5em;
+  font-weight:700; text-decoration:underline; text-underline-offset:.24em
+}
+.credit-link svg { width:1em }
+.sponsor-credit a:is(:hover,:focus-visible) .credit-link { text-decoration-color:var(--red); text-decoration-thickness:.15em }
+.ridge-run { grid-area:ridge; width:100%; min-width:0; height:clamp(3.25rem,4.55vw,5.1rem) }
+.sponsor-logos {
+  grid-area:logos; display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  gap:1.3rem 4cqw; min-width:0
+}
+.sponsor-logos img {
+  --size:clamp(5rem,8cqw,8rem);
+  width:var(--size); height:calc(var(--size) * .38); object-fit:contain
+}
+.sponsor-logos [data-class="1"] { --size:clamp(8.5rem,14cqw,14rem) }
+.sponsor-logos [data-class="2"] { --size:clamp(6.5rem,11cqw,11rem) }
+
+/* Multiple sponsors share the same route. The leading group sits above it. */
+.sponsor-credit .roster {
+  grid-template-columns:1fr minmax(0,2.5fr) 1fr;
+  grid-template-areas:"label logos link" "ridge ridge ridge";
+  gap:clamp(.7rem,1.15vw,1.35rem) 2cqw
+}
+.roster:has(.secondary) { grid-template-areas:"label logos link" "ridge ridge ridge" "other other other" }
+.roster [data-class="1"] { --size:clamp(8.5rem,18cqw,18rem) }
+.roster [data-class="2"] { --size:clamp(6.5rem,13.5cqw,13.5rem) }
+.roster [data-class="3"] { --size:clamp(4.5rem,8.6cqw,8.6rem) }
+.roster .secondary { grid-area:other; column-gap:11cqw }
+.roster .ridge-run { height:clamp(3.6rem,5vw,5.6rem) }
+
+@media(max-width:46rem) {
+  .sponsor-credit > a {
+    grid-template-columns:auto minmax(0,1fr); grid-template-areas:"label link" "logos ridge";
+    gap:.7rem 1.35rem
+  }
+  .sponsor-logos [data-class="1"] { --size:7.4rem }
+  .sponsor-logos [data-class="2"] { --size:6.4rem }
+  .sponsor-logos [data-class="3"] { --size:5rem }
+  .credit-label { font-size:.95rem }
+  .ridge-run { height:2.8rem }
+  .sponsor-credit .roster {
+    grid-template-columns:1fr 1fr; grid-template-areas:"label link" "logos logos" "ridge ridge";
+    padding-block:1.4rem 1.6rem; row-gap:1rem
+  }
+  .roster:has(.secondary) { grid-template-areas:"label link" "logos logos" "ridge ridge" "other other" }
+  .roster .sponsor-logos { gap:1.05rem 5% }
+  .roster .sponsor-logos img {
+    width:47.5%; padding-inline:max(0px,calc((47.5% - var(--size)) / 2))
+  }
+  .roster [data-class="1"] { --size:min(44cqw,14rem); order:1 }
+  .roster [data-class="2"] { --size:min(35cqw,10.7rem); order:2 }
+  .roster [data-class="3"] { --size:min(23cqw,6.5rem); order:3 }
+  .roster .ridge-run { height:3.4rem }
+}
+@media(max-width:22rem) {
+  .sponsor-credit > a { column-gap:.75rem; font-size:.95rem }
+  a:not(.roster) .sponsor-logos [data-class="1"] { --size:6.9rem }
+}
+/* The credit and all logos remain available without Canvas or JavaScript. */
+.sponsor-credit > a:has(.ridge-run[hidden]) {
+  grid-template-columns:1fr 1fr;
+  grid-template-areas:"label link" "logos logos"
+}
+
+/* The sponsors page shares the homepage navigation, contact and footer. */
+.sponsor-cover { color:var(--white); background:var(--black); overflow:hidden }
+.sponsor-cover .wrap { display:flex; align-items:center; justify-content:space-between }
+.sponsor-title { position:relative; width:46%; z-index:1 }
+.sponsor-cover h1 {
+  position:static; margin:0; white-space:nowrap; color:inherit;
+  font:var(--heavy) min(7.7vw,8rem)/1 var(--head); text-transform:uppercase
+}
+.orrery { width:55%; flex:none; margin-inline:-1% 0 }
+.moon-poster, .orbit-scene canvas { display:block; width:100%; height:auto; aspect-ratio:1000/740 }
+.orbit-scene {
+  position:relative; isolation:isolate; cursor:grab; user-select:none;
+  -webkit-user-select:none; touch-action:pan-y pinch-zoom
+}
+.orbit-scene:active, .orbit-scene.dragging .satellite { cursor:grabbing }
+/* A sponsor can move underneath the canvas. Only the lunar disc blocks hits. */
+.orbit-scene canvas { pointer-events:none; outline-offset:-3px }
+.orbit-scene .sky { position:absolute; inset:0; z-index:-2 }
+.orbit-scene::after {
+  content:""; position:absolute; left:50%; top:50%; width:var(--diameter);
+  aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%)
+}
+.satellite {
+  position:absolute; z-index:1; left:0; top:0; width:max(11.6%,50px); aspect-ratio:1;
+  border-radius:50%; display:grid; place-items:center; cursor:pointer;
+  touch-action:pinch-zoom; text-decoration:none; will-change:transform;
+  background:var(--black) url(../images/svg/satellite.svg) center / cover;
+  box-shadow:0 0 0 3px var(--black)
+}
+.satellite.behind { z-index:-1 }
+.satellite img { width:44%; transform:translate(-6%,-3%); pointer-events:none }
+.satellite:focus-visible { outline:2px solid var(--white); outline-offset:4px }
+@media(hover:hover){
+  .orbit-scene:not(.dragging) .satellite:hover { outline:2px solid var(--white); outline-offset:4px }
+}
+.orbit-hint {
+  display:flex; align-items:center; gap:.85rem; margin-top:2rem;
+  color:#cccfcf; font-size:1rem; line-height:1.4
+}
+.orbit-hint svg { color:var(--fire) }
+.orbit-hint.preview svg { display:none }
+.orbit-hint.preview::before { content:"↘"; color:var(--fire); font-size:1.35em; line-height:1; width:31px; text-align:center }
+.orbit-hint.preview { color:var(--white) }
+@media(max-width:55rem){
+  .orbit-hint { margin-top:1.25rem }
+}
+@media(min-width:42.01rem) and (max-width:48rem){
+  .sponsor-title { width:43% }
+  .sponsor-cover h1 { font-size:7.15vw }
+}
+@media(max-width:42rem){
+  .sponsor-title { width:100% }
+}
+
+.supporter {
+  display:grid; grid-template-columns:1fr 1.1fr; gap:var(--pad);
+  align-items:center; padding-block:clamp(4rem,6vw,6.5rem)
+}
+.supporter + .supporter { border-top:1px solid var(--line) }
+.supporter-logo { justify-self:center; width:min(66%,23rem) }
+.supporter-logo img { width:100% }
+.supporter-story h2 { font-size:clamp(2.2rem,3.55vw,4.25rem); margin-bottom:1.3rem }
+.supporter-story p { max-width:49ch; text-wrap:pretty }
+.supporter-story p + p { margin-top:.9em }
+.visit { display:inline-flex; align-items:center; min-height:44px; margin-top:1rem; font-weight:700 }
+.supporter-story a:hover { text-decoration-color:var(--red) }
+.sponsor-page .contact h2 { font-size:clamp(3rem,5.3vw,6rem) }
+@media(max-width:55rem){
+  .supporter { grid-template-columns:.8fr 1.3fr; padding-block:3.5rem }
+  .supporter-logo { width:84% }
+  .sponsor-page .contact h2 { font-size:var(--chapter) }
+}
+@media(max-width:42rem){
+  .sponsor-cover .wrap { flex-direction:column; align-items:flex-start; padding-top:2.5rem }
+  .sponsor-cover h1 { font-size:15.8vw }
+  .orrery { width:108%; margin:.85rem -4% 0; align-self:center }
+  .supporter { grid-template-columns:1fr; gap:2.3rem; padding-block:3rem }
+  .supporter-logo { width:clamp(11.5rem,54vw,15rem); justify-self:start }
+  .supporter-story h2 { font-size:clamp(1.65rem,8.6vw,2.8rem) }
+  .sponsor-credit > a { display:grid; grid-template-columns:auto 1fr auto; gap:.7rem 1rem }
+  .credit-label { grid-column:1; font-size:.95rem }
+  .sponsor-credit img { grid-column:1; width:7.4rem }
+  .orbit { width:100%; height:1.1rem }
+  .orbit::after { width:.5rem }
+  .credit-link { white-space:nowrap }
+}
+@media(max-width:23rem){
+  .orbit { visibility:hidden }
+}

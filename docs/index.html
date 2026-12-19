@@ -11,35 +11,38 @@
   <meta property="og:title" content="UiS MoonLab">
   <meta property="og:description" content="Explore the lunar rover project at the University of Stavanger and meet the student team behind it.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://uismoonlab.no/assets/daylight-preview.jpg">
+  <meta property="og:image" content="https://uismoonlab.no/assets/images/jpg/daylight-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="UiS MoonLab emblem and lunar rover concept">
-  <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=orbit" sizes="any">
-  <link rel="apple-touch-icon" href="assets/icon.png?v=orbit" sizes="180x180">
-  <link rel="preload" as="image" href="assets/ridge.webp">
-  <link rel="stylesheet" href="assets/core.css">
-  <link rel="stylesheet" href="assets/daylight.css">
-  <link rel="stylesheet" href="assets/scanner.css">
-  <script defer src="assets/vendor/hairline.js"></script>
-  <script defer src="assets/vendor/rover-scan.js"></script>
-  <script defer src="assets/email.js"></script>
-  <script defer src="assets/vendor/anime.js"></script>
-  <script defer src="assets/ui.js"></script>
-  <script defer src="assets/vendor/echarts.js"></script>
-  <script defer src="assets/systems.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/images/svg/mark.svg?v=orbit" sizes="any">
+  <link rel="apple-touch-icon" href="assets/images/png/icon.png?v=orbit" sizes="180x180">
+  <link rel="preload" as="image" href="assets/images/webp/ridge.webp">
+  <link rel="stylesheet" href="assets/css/core.css">
+  <link rel="stylesheet" href="assets/css/daylight.css">
+  <link rel="stylesheet" href="assets/css/sponsors.css">
+  <link rel="stylesheet" href="assets/css/scanner.css">
+  <script defer src="assets/js/vendor/hairline.js"></script>
+  <script defer src="assets/js/rover-scan.js"></script>
+  <script defer src="assets/js/ridge-run.js"></script>
+  <script defer src="assets/js/email.js"></script>
+  <script defer src="assets/js/vendor/anime.js"></script>
+  <script defer src="assets/js/ui.js"></script>
+  <script defer src="assets/js/vendor/echarts.js"></script>
+  <script defer src="assets/js/systems.js"></script>
 </head>
 <body class="daylight" id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header>
       <div class="wrap">
-        <a href="#top" class="brand" aria-label="UiS MoonLab home"><img src="assets/horizon-orbit-ink.svg" width="607" height="108" alt="UiS MoonLab"></a>
+        <a href="#top" class="brand" aria-label="UiS MoonLab home"><img src="assets/images/svg/horizon-orbit-ink.svg" width="607" height="108" alt="UiS MoonLab"></a>
         <button class="toggle" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
         <nav id="menu" aria-label="Site navigation">
           <a href="#mission">Mission</a>
           <a href="#rover">Inside the rover</a>
           <a href="#scanner">Scanner</a>
           <a href="#team">Join the team</a>
+          <a href="sponsors.html">Sponsors</a>
           <a class="menu-contact" href="#contact">Get in touch</a>
         </nav>
         <a class="press header-action" href="#contact">Get in touch</a>
@@ -60,7 +63,7 @@
           <path d="M988 271l50-267h80l50 267h-61l-8-47h-43l-8 47ZM1062 168h32l-16-102Z"/>
           <path d="M1170 271V4h94q66 0 66 64v10q0 39-33 53 33 12 33 55v19q0 66-69 66Zm64-159h13q20 0 20-21V78q0-20-20-20h-13Zm0 105h15q20 0 20-22v-13q0-22-20-22h-15Z"/>
         </svg></h1>
-          <div class="landscape"><img src="assets/ridge.webp" width="2172" height="724" alt="Concept illustration of a solar-powered rover crossing a rocky lunar ridge" fetchpriority="high"></div></div>
+          <div class="landscape"><img src="assets/images/webp/ridge.webp" width="2172" height="724" alt="Concept illustration of a solar-powered rover crossing a rocky lunar ridge" fetchpriority="high"></div></div>
         <div class="intro">
           <p>We’re UiS students designing a rover to map the Moon’s lava tubes.</p>
           <a class="press start" href="#scanner"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 9V3h6m10 0h6v6M2 17v6h6m10 0h6v-6M0 13h26"/></svg>Drive the rover</a>
@@ -216,6 +219,18 @@
     </div>
     </section>
 
+    <aside id="sponsors" class="sponsor-credit wrap" aria-label="Our sponsors">
+      <a href="sponsors.html">
+        <span class="credit-label">Supported by</span>
+        <span class="sponsor-logos">
+          <!-- One image per sponsor. Set data-class to 1 (large), 2 (medium) or 3 (small). -->
+          <img data-class="1" src="assets/images/svg/uis.svg" alt="University of Stavanger">
+        </span>
+        <canvas class="ridge-run" aria-hidden="true" hidden></canvas>
+        <span class="credit-link">Our sponsors <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M1 8h13M8 2l6 6-6 6"/></svg></span>
+      </a>
+    </aside>
+
     <section class="contact" id="contact">
       <div class="wrap">
         <div><h2>Say hello!</h2><div class="address">
@@ -231,7 +246,7 @@
   </main>
   <footer>
       <div class="wrap">
-        <a href="#top" class="brand" aria-label="UiS MoonLab home"><img src="assets/horizon-orbit-paper.svg" width="607" height="108" alt="UiS MoonLab"></a>
+        <a href="#top" class="brand" aria-label="UiS MoonLab home"><img src="assets/images/svg/horizon-orbit-paper.svg" width="607" height="108" alt="UiS MoonLab"></a>
         <p>University of Stavanger<span>Stavanger, Norway</span></p>
         <a href="https://www.instagram.com/uis_moonlab/">@uis_moonlab on Instagram</a>
         <a href="#top">Back to top</a>
