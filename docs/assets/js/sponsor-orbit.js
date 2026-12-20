@@ -178,6 +178,7 @@
 
   function resize() {
     const rect = scene.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
     width = rect.width;
     height = rect.height;
     logoRadius = sponsors[0].offsetWidth * 500/width;
@@ -190,7 +191,7 @@
   }
 
   function tick(dt, now) {
-    if (motion.matches || drag || focused === canvas) return false;
+    if (!width || motion.matches || drag || focused === canvas) return false;
     spin += (tau/96 + velocity)*dt;
     velocity *= Math.exp(-4*dt);
     // Keep the link easy to select and the heavier relief drawing at ~30 fps.
@@ -212,7 +213,6 @@
   hint.hidden = false;
   scene.style.setProperty('--diameter', radius/5 + '%');
   scene.hidden = false;
-  resize();
   new ResizeObserver(resize).observe(scene);
   const loop = HL.register(scene, tick);
   // A stationary scene must not leave a selected logo behind the Moon.
@@ -244,7 +244,7 @@
     hint.classList.toggle('preview', Boolean(preview));
   }
 
-  let suppressClick = false;
+  let suppressClick = false, pendingPaint = 0;
   scene.addEventListener('pointerdown', e => {
     if (!e.isPrimary || e.button !== 0) return;
     const link = e.target.closest('.satellite');
@@ -271,7 +271,10 @@
       const delta = dx * PI / (width*2*radius/1000);
       spin += delta;
       velocity = HL.clamp(delta * 1000 / Math.max(e.timeStamp - drag.time, 8), -4, 4);
-      paint();
+      if (!pendingPaint) pendingPaint = requestAnimationFrame(() => {
+        pendingPaint = 0;
+        paint();
+      });
     }
     drag.x = e.clientX;
     drag.y = e.clientY;

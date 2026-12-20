@@ -11,7 +11,6 @@
   --ridge-mid:#676d70;
   --ridge-lo:#383c3e;
   --beam-mid:#b48a45;
-  --beam-lo:#65502f;
   --scan-rule:#ffffff38;
 }
 .scan {
@@ -50,7 +49,8 @@
   aspect-ratio:auto; margin:1rem auto .25rem;
   overflow:hidden; outline-offset:-3px
 }
-.scan-stage:not([role="slider"]) .survey { visibility:hidden }
+.scan-stage .survey { position:absolute; bottom:0; left:0; width:100%; pointer-events:none }
+.scan-stage:not([role="slider"]) .survey { display:none }
 .scan-stage[role="slider"] { cursor:ew-resize }
 .scan-start:disabled { pointer-events:none }
 .scan-start {
@@ -91,7 +91,6 @@
   --hl-lo: color-mix(in srgb, var(--tunnel-color) 33%, var(--ink));
 }
 .scan-stage .tubes .sil { stroke-width: 1.3; }
-.scan-stage .beam { --hl-mid: var(--beam-mid); --hl-lo: var(--beam-lo); }
 .scan-key {
   display:flex; align-items:center; justify-content:space-between;
   min-height:3rem; font-size:.94rem; color:var(--scan-help)

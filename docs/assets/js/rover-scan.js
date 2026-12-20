@@ -181,14 +181,7 @@
 
   HL.inject(document);
   section.hidden = false;
-  const defs = mk('defs', {}, svg);
   const land = group(svg, { class: 'land' });
-  const survey = group(svg, {class:'survey'});
-  // Overlapping pulses reveal the same fixed tunnel map as their returns fade.
-  const memory = mk('mask', {id:'scan-memory', maskUnits:'userSpaceOnUse',
-    x:0, y:surface-10, height:depth+10}, defs);
-  const map = group(group(survey, {mask:'url(#scan-memory)'}), {class:'tubes'});
-  const guides = group(survey, {'stroke-dasharray':'4 6'});
   const rover = group(svg, { class:'scan-rover' });
   const drive = HL.spring(.5, { k: 135, c: 24, eps: .0001 });
   const scout = makeScout(rover);
@@ -206,102 +199,182 @@
   // Fraction of a pulse cycle since the wave passed, and remaining brightness.
   // Leave the last 5% dark so the next pulse has a distinct leading edge.
   const trail = [[.95,0], [.82,.13], [.62,.46], [.38,.82], [.14,1], [.012,1], [0,0]];
-  const newStops = (gradient, color) => trail.map(() => mk('stop', {'stop-color':color}, gradient));
+  // Rasterize the detailed walls only on activation and size changes. The
+  // moving layer reveals the cached map without repainting the SVG terrain.
+  const top = surface - 10;
+  const survey = document.createElement('canvas');
+  survey.className = 'survey';
+  survey.setAttribute('aria-hidden','true');
+  survey.style.height = (height-top)/height*100 + '%';
+  svg.after(survey);
+  const ctx = survey.getContext('2d');
+  const cache = document.createElement('canvas');
+  const map = group(mk('defs',{},svg), {class:'tubes'});
+  let unit, amber, mint, beam, rays, stripStart;
 
-  // Allow a deep return to finish fading even after another pulse starts.
-  const lifetime = duration + trail[0][0] * interval;
-  function makeSweep(id) {
-    // Center the fade between the ends and the low point of the arc.
-    // Extend it past the soil so stops don't bunch up at the boundaries.
-    const range = depth * (1 + curve) / 2;
-    const fade = mk('linearGradient', {
-      id, gradientUnits:'userSpaceOnUse', x1:0, x2:0, y1:surface-range, y2:surface+2*range
-    }, defs);
-    const stops = newStops(fade, 'white');
-    const area = path(memory, '', 'fo');
-    area.style.fill = 'url(#' + id + ')';
-    const strength = mk('radialGradient', {
-      id:id+'-guides', gradientUnits:'userSpaceOnUse', cx:0, cy:0, r:1
-    }, defs);
-    const rays = path(guides, '');
-    rays.style.stroke = 'url(#'+id+'-guides)';
-    rays.setAttribute('visibility','hidden');
-    const radar = group(survey, {class:'beam', opacity:0});
-    function accent(color, weight) {
-      const line = path(radar, '');
-      line.style.stroke = color;
-      line.style.strokeWidth = weight;
-      return line;
+  function cacheMap() {
+    const density = clamp(devicePixelRatio, 1.5, 1.75);
+    const scale = Math.min(density*stage.clientHeight/height, 4096/width);
+    cache.width = Math.round(width*scale);
+    stripStart = null;
+    cache.height = survey.height = Math.round((height-top)*scale);
+    unit = height/stage.clientHeight;
+    const styles = getComputedStyle(stage);
+    const color = name => styles.getPropertyValue(name).trim();
+    amber = color('--amber');
+    mint = color('--mint');
+    beam = color('--beam-mid');
+    const pen = cache.getContext('2d');
+    pen.setTransform(cache.width/width,0,0,cache.height/(height-top),0,0);
+    pen.translate(0,-top);
+    pen.lineCap = pen.lineJoin = 'round';
+    // Transform the geometry separately to preserve non-scaling SVG strokes.
+    const matrix = map.transform.baseVal.consolidate().matrix;
+    for (const line of map.children) {
+      const shape = new Path2D();
+      shape.addPath(new Path2D(line.getAttribute('d')),matrix);
+      const style = getComputedStyle(line);
+      if (style.fill !== 'none') {
+        pen.fillStyle = style.fill;
+        pen.fill(shape);
+      }
+      pen.lineWidth = parseFloat(style.strokeWidth)*unit;
+      pen.strokeStyle = style.stroke;
+      pen.stroke(shape);
     }
-    const glow = accent('var(--amber)', 9);
-    const front = accent('var(--amber)', 1.8);
-    const echo = accent('var(--mint)', 1);
-    const ripple = accent('var(--amber)', 1);
-    return {area, stops, rays, strength, guideStops:newStops(strength, 'var(--beam-mid)'),
-      radar, glow, front, echo, ripple, origin:null, launched:0};
+    rays = new Path2D();
+    for (const f of [-1,-.5,0,.5,1]) {
+      rays.moveTo(f*12,0);
+      rays.lineTo(f*(12+spread*.94),depth*.94);
+    }
   }
-  const sweeps = Array.from({length:Math.ceil(lifetime / interval)}, (_,i) => makeSweep('scan-'+i));
+
+  const lifetime = duration + trail[0][0]*interval;
+  const sweeps = [];
   let cycle = -1;
 
-  function footprint(x, d) {
-    const y = ground(x), r = 12 + spread * d;
-    return 'M'+r2(x-12)+' '+r2(y)+'l'+r2(12-r)+' '+r2(depth*d)+
-      'q'+r2(r)+' '+r2(bend(d))+' '+r2(2*r)+' 0L'+r2(x+12)+' '+r2(y)+'Z';
+  function pulseDistance(age) {
+    const t = age / duration;
+    return t - .06 * Math.sin(2 * Math.PI * t);
   }
 
-  function placeSweep(sweep, x) {
-    const atLaunch = translate(x,ground(x));
-    sweep.rays.setAttribute('visibility','visible');
-    sweep.rays.setAttribute('transform',atLaunch);
-    sweep.radar.setAttribute('transform',atLaunch);
+  function wave(d, closed = false) {
+    const r = 12 + spread*d, y = depth*d;
+    const bend = 2*(curve-1)*depth*(d+12/spread);
+    ctx.beginPath();
+    if (closed) {
+      ctx.moveTo(-12,0);
+      ctx.lineTo(-r,y);
+    } else ctx.moveTo(-r,y);
+    ctx.quadraticCurveTo(0,y+bend,r,y);
+    if (closed) {
+      ctx.lineTo(12,0);
+      ctx.closePath();
+    }
   }
 
-  function clearSweep(sweep) {
-    sweep.origin = null;
-    sweep.area.setAttribute('d','');
-    sweep.rays.setAttribute('visibility','hidden');
-    sweep.radar.setAttribute('opacity',0);
-  }
-
-  function scanGround(time) {
-    const n = Math.floor(time / interval);
+  function paintSurvey(time, still) {
+    const n = Math.floor(time/interval);
+    if (still) cycle = -1;
+    if (cycle === -1) sweeps.length = 0;
     if (cycle !== n) {
-      if (cycle < 0) sweeps.forEach(clearSweep);
-      // Sample Scout only on transmission. Keep the map fraction for resizing.
-      const next = sweeps[n % sweeps.length];
-      next.origin = locationX(drive.x) / width;
-      next.launched = n * interval;
-      placeSweep(next, next.origin * width);
-      cycle = n;
+      // Capture the launch point as a fraction of the map, even on resize.
+      sweeps.push({origin:locationX(drive.x)/width, launched:n*interval});
+      if (!still) cycle = n;
     }
-    for (const sweep of sweeps) {
-      if (sweep.origin === null) continue;
-      const age = time - sweep.launched;
-      if (age >= lifetime) {
-        clearSweep(sweep);
-        continue;
-      }
-      // Each wave keeps its own clock, including during an overlap.
-      const d = pulseDistance(age);
-      sweep.area.setAttribute('d',footprint(sweep.origin * width, Math.min(d,1.04)));
-      returnBand(sweep, age);
-      const {radar, front, glow, echo, ripple} = sweep;
-      radar.setAttribute('opacity',smooth(d/.06) * smooth((1-d)/.12));
-      if (age >= duration) continue;
-      front.setAttribute('d',arc(d));
-      glow.setAttribute('d',arc(d*.975));
-      glow.setAttribute('opacity',.13);
-      echo.setAttribute('d',arc(d*.87));
-      echo.setAttribute('opacity',.55);
-      ripple.setAttribute('d',arc(d*.72));
-      ripple.setAttribute('opacity',.38);
-    }
+    while (time-sweeps[0].launched >= lifetime) sweeps.shift();
+    const start = prepareStrip();
+    for (const sweep of sweeps) drawMask(sweep, time, still);
+    // Keep only the cached tunnel pixels inside the fading masks.
+    ctx.save();
+    ctx.resetTransform();
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.drawImage(cache,start,0,survey.width,cache.height,0,0,survey.width,cache.height);
+    ctx.restore();
+    for (const sweep of sweeps) drawBeam(sweep, still);
   }
+
+  function prepareStrip() {
+    // Keep the animated bitmap only as wide as the visible scans.
+    const density = cache.width / width;
+    const margin = spread * 1.04 + 18;
+    let left = width, right = 0;
+    for (const s of sweeps) {
+      left = Math.min(left, s.origin*width - margin);
+      right = Math.max(right, s.origin*width + margin);
+    }
+    const start = Math.max(0,Math.floor(left*density));
+    const end = Math.min(cache.width,Math.ceil(right*density));
+    if (survey.width !== end-start || stripStart !== start) {
+      survey.width = end-start;
+      stripStart = start;
+      survey.style.width = 100*survey.width/cache.width+'%';
+      survey.style.left = 100*start/cache.width+'%';
+    }
+    ctx.resetTransform();
+    ctx.clearRect(0,0,survey.width,survey.height);
+    ctx.setTransform(density,0,0,cache.height/(height-top),-start,0);
+    ctx.translate(0,-top);
+    ctx.lineCap = 'round';
+    return start;
+  }
+
+  function drawMask(s, time, still) {
+    const range = depth*(1+curve)/2;
+    s.x = s.origin*width;
+    s.y = ground(s.x);
+    const age = time-s.launched;
+    s.d = still ? 1.04 : pulseDistance(age);
+    const soil = ctx.createLinearGradient(0,surface-range,0,surface+2*range);
+    const guide = ctx.createLinearGradient(0,-range,0,2*range);
+    for (const [lag,power] of trail) {
+      const d = still ? 1-lag/trail[0][0] : pulseDistance(age-lag*interval);
+      const strength = 1-depthLoss*clamp(d,0,1);
+      const offset = clamp((d+1)/3,0,1);
+      const alpha = strength*(still ? 1 : power);
+      soil.addColorStop(offset, 'rgba(0,0,0,'+(lag ? alpha : strength)+')');
+      guide.addColorStop(offset, beam+Math.round(255*alpha).toString(16).padStart(2,'0'));
+    }
+    s.guide = guide;
+    ctx.save();
+    ctx.translate(s.x,s.y);
+    wave(Math.min(s.d,1.04),true);
+    ctx.translate(-s.x,-s.y);
+    ctx.fillStyle = soil;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawBeam({x,y,d,guide}, still) {
+    ctx.save();
+    ctx.translate(x,y);
+    // Stroke the guides in map coordinates with a depth-dependent fade.
+    ctx.setLineDash([4*unit,6*unit]);
+    ctx.lineWidth = unit;
+    ctx.strokeStyle = guide;
+    ctx.stroke(rays);
+    ctx.setLineDash([]);
+    const opacity = still ? .66 : smooth(d/.06)*smooth((1-d)/.12);
+    if (opacity) {
+      function arc(distance,color,weight,alpha) {
+        wave(distance);
+        ctx.lineWidth = weight*unit;
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = opacity*alpha;
+        ctx.stroke();
+      }
+      if (!still) arc(d*.975,amber,9,.13);
+      arc(still ? .25:d,amber,1.8,1);
+      arc(still ? .52:d*.87,mint,1,still ? .65:.55);
+      arc(still ? .78:d*.72,amber,1,still ? .75:.38);
+    }
+    ctx.restore();
+  }
+
 
   function layout() {
     if (!stage.clientHeight || !stage.clientWidth) return;
     width = height * stage.clientWidth / stage.clientHeight;
-    memory.setAttribute('width',width);
     scale = clamp(width / 980, .7, .87);
     limit = 102 * scale;
     travel = width - 2 * limit;
@@ -313,17 +386,7 @@
     land.replaceChildren();
     landscape(land, width);
     map.setAttribute('transform', translate(0, surface + offset) + ' scale(' + width / 1200 + ' ' + tubeScale + ')');
-    const lines = [-1, -.5, 0, .5, 1].map(f =>
-      seg([f * 12, 0], [f * (12 + spread * .94), depth * .94])).join('');
-    // Guide gradients use local coordinates relative to each launch point.
-    const lift = 12 * depth / spread;
-    const ry = 2 * depth * curve;
-    const rx = ry * spread / depth / Math.sqrt(curve*curve - 1);
-    for (const sweep of sweeps) {
-      sweep.rays.setAttribute('d',lines);
-      if (sweep.origin !== null) placeSweep(sweep, sweep.origin * width);
-      sweep.strength.setAttribute('gradientTransform',translate(0,-lift)+' scale('+rx+' '+ry+')');
-    }
+    if (scanning) cacheMap();
     render();
     if (scanning) pulse();
   }
@@ -347,38 +410,6 @@
     stage.setAttribute('aria-valuenow', Math.round(drive.x * 100));
   }
 
-  function writeStop(stop, distance, opacity, groundFixed = false) {
-    const offset = groundFixed ? (distance + 1) / 3 : (distance + 12/spread) / 2;
-    stop.setAttribute('offset',clamp(offset,0,1));
-    stop.setAttribute('stop-opacity',opacity * (1 - depthLoss * clamp(distance,0,1)));
-  }
-
-  function pulseDistance(age) {
-    const t = age / duration;
-    return t - .06 * Math.sin(2 * Math.PI * t);
-  }
-
-  function returnBand(sweep, age) {
-    // Follow the eased pulse in time so every depth gets the same fade duration.
-    for (let i=0; i<trail.length; i++) {
-      const [lag, power] = trail[i];
-      const d = pulseDistance(age - lag * interval);
-      writeStop(sweep.guideStops[i], d, power);
-      // The recorded shape itself supplies the sharp leading edge.
-      writeStop(sweep.stops[i], d, lag === 0 ? 1 : power, true);
-    }
-  }
-
-  function bend(distance) {
-    return 2 * (curve - 1) * depth * (distance + 12 / spread);
-  }
-
-  function arc(distance) {
-    const y = distance * depth;
-    const r = 12 + spread * distance;
-    return 'M'+(-r)+' '+y+' q'+r+' '+bend(distance)+' '+(2*r)+' 0';
-  }
-
   function pulse() {
     const still = HL.reducedMotion();
     if (!introDone) {
@@ -389,31 +420,9 @@
       introDone = progress >= .74;
     }
 
-    if (still) {
-      // Keep the full depth readable without a repeating animation.
-      cycle = -1;
-      sweeps.forEach(clearSweep);
-      const stillScan = sweeps[0];
-      const {radar, front, glow, echo, ripple} = stillScan;
-      const x = locationX(drive.x);
-      placeSweep(stillScan, x);
-      stillScan.area.setAttribute('d',footprint(x,1.04));
-      stillScan.stops.forEach((stop,i) => writeStop(stop, i/(trail.length-1), 1, true));
-      stillScan.guideStops.forEach((stop,i) => writeStop(stop, i/(trail.length-1), 1));
-      radar.setAttribute('opacity', .66);
-      glow.setAttribute('opacity',0);
-      front.setAttribute('d',arc(.25));
-      echo.setAttribute('d',arc(.52));
-      ripple.setAttribute('d',arc(.78));
-      echo.setAttribute('opacity',.65);
-      ripple.setAttribute('opacity',.75);
-      return;
-    }
-
-    scanGround(Math.max(0, elapsed - .08)); // Let the start prompt fade away.
+    paintSurvey(Math.max(0, elapsed - .08), still);
   }
 
-  layout();
   const loop = HL.register(stage, dt => {
     if (!scanning) return false;
     const last = drive.x;
@@ -425,7 +434,9 @@
   });
 
   start.addEventListener('click', () => {
+    if (!width) layout();
     tunnels(map);
+    cacheMap();
     scanning = true;
     start.disabled = true;
     help.hidden = false;

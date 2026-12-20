@@ -14,10 +14,10 @@
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const styles = getComputedStyle(section);
   const color = key => styles.getPropertyValue('--' + key).trim();
-  const chart = window.echarts?.init(graph,null,{renderer:'svg'});
+  let chart;
   const names = ['software','electronics','mobility'];
   let selection = 0;
-  let progress = chart ? 0 : 1;
+  let progress = 1;
   let frame = 0;
 
   // Fixed graph coordinates and their corresponding points in the rover SVG.
@@ -76,7 +76,7 @@
     for(const label of labels) label.classList.toggle('visible',label.dataset.callout===key);
     for(const part of parts) part.classList.toggle('on',part.dataset.part===key);
     drawing.insertBefore(parts.find(part=>part.dataset.part===key),labels[0]);
-    renderNetwork();
+    if (progress!==1) renderNetwork();
   }
 
   // Daylight. The graph folds onto the chassis. Use the actual plot and SVG
@@ -135,7 +135,10 @@
       'Select a part to see how it works.':'Compare the hardware and the signal path.';
   }
   function go(target) {
+    if (progress===target && !frame) return;
     cancelAnimationFrame(frame);
+    frame=0;
+    if (target===0) renderNetwork();
     announce(target);
     if (reduced.matches || progress===target) {render(target);return}
     const initial=progress, start=performance.now();
@@ -143,13 +146,15 @@
     function step(now) {
       const f=clamp((now-start)/duration);
       render(f===1 ? target : initial+(target-initial)*f);
-      if(f<1) frame=requestAnimationFrame(step);
+      frame=f<1 ? requestAnimationFrame(step) : 0;
     }
     frame=requestAnimationFrame(step);
   }
   section.classList.add('enabled');
   find('.systems').hidden=false;
-  find('.view-switch').hidden=!chart;
+  const switcher = find('.view-switch');
+  switcher.hidden=false;
+  switcher.style.visibility='hidden';
   views.forEach((button,i)=>button.addEventListener('click',()=>go(i)));
   buttons.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
   drawing.addEventListener('click',event=>{
@@ -175,10 +180,34 @@
   select(0);
   announce(progress);
   render(progress);
-  new ResizeObserver(()=>{
-    chart?.resize();
-    renderNetwork();
-    render(progress);
-  }).observe(graph);
-  document.fonts.ready.then(renderNetwork);
+  // Keep the schematic usable while the graph library loads. Reserve the
+  // switcher's space so a slow download doesn't shift the sections below.
+  const loader = new IntersectionObserver(entries=>{
+    if (!entries.some(entry=>entry.isIntersecting)) return;
+    loader.disconnect();
+    const script=document.createElement('script');
+    script.src='assets/js/vendor/echarts.js';
+    script.onload=()=>{
+      chart=window.echarts.init(graph,null,{renderer:'svg'});
+      switcher.style.visibility='';
+      if (!section.matches(':focus-within') && selection===0) {
+        announce(0);
+        render(0);
+      }
+      // Avoid resizing an offscreen chart during scanner zooms.
+      const resize = new ResizeObserver(()=>{
+        const {w,h}=plotBounds();
+        if (chart.getWidth()!==w || chart.getHeight()!==h) chart.resize();
+        if (progress!==1) renderNetwork();
+        render(progress);
+      });
+      const visible = new IntersectionObserver(([entry])=>{
+        if (entry.isIntersecting) resize.observe(graph);
+        else resize.disconnect();
+      },{rootMargin:'150px'});
+      visible.observe(graph);
+    };
+    document.head.append(script);
+  },{rootMargin:'120px'});
+  loader.observe(section);
 })();

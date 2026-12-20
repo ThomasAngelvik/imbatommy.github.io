@@ -203,7 +203,6 @@
   }
 
   canvas.hidden = false;
-  resize();
   new ResizeObserver(resize).observe(canvas);
 
   let hovering = false, focused = false, crossing = false;
