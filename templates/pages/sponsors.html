@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% set title = "Our sponsors | UiS MoonLab" %}
+{% set description = "Meet the University of Stavanger, sponsor of UiS MoonLab, and find out how to support our student lunar rover project." %}
+{% set social_description = "Meet the University of Stavanger and find out how to support our student rover team." %}
+{% set preview = "sponsors-preview.jpg" %}
+{% set preview_alt = "Our sponsors — the University of Stavanger logo orbits a Moon drawn with contour lines" %}
+{% set body_class = "sponsor-page" %}
+{% set contact_title = "Sponsor MoonLab" %}
+{% set contact_text = "Could you help us machine a wheel, test a sensor or fund a prototype? Tell us what you have in mind and we’ll put you in touch with the students working on it." %}
+
+{% block head %}
+  <link rel="stylesheet" href="assets/css/sponsors.css">
+  <script defer src="assets/js/vendor/hairline.js"></script>
+  <script defer src="assets/js/sponsor-orbit.js"></script>
+{% endblock %}
+
+{% block content %}
+    <div class="sponsor-cover">
+      <div class="wrap">
+        <div class="sponsor-title">
+          <h1>Our sponsors</h1>
+          <p class="orbit-hint" hidden>
+            <svg width="31" height="16" viewBox="0 0 31 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M6 3 1 8l5 5M25 3l5 5-5 5M1 8h29"/>
+            </svg>
+            <span>Drag the Moon to spin</span>
+          </p>
+        </div>
+        <div class="orrery">
+          <img class="moon-poster" src="assets/images/svg/lunar-contours.svg" alt="" width="1000" height="740">
+          <div class="orbit-scene" hidden>
+            <canvas width="1000" height="740" role="slider" tabindex="0"
+                    aria-label="Moon rotation" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"></canvas>
+            <a class="satellite" href="#uis" draggable="false" aria-label="University of Stavanger, view sponsor profile">
+              <img src="assets/images/svg/uis-monogram.svg" width="49" height="66" alt="University of Stavanger">
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="supporters wrap">
+      <article class="supporter" id="uis" tabindex="-1">
+        <a class="supporter-logo" href="https://www.uis.no/en">
+          <img src="assets/images/svg/uis.svg" width="176" height="66" alt="University of Stavanger">
+        </a>
+        <div class="supporter-story">
+          <h2>University of Stavanger</h2>
+          <p>UiS is our home university and our sponsor. We’re designing a rover here in Stavanger to map the Moon’s lava tubes from the surface.</p>
+          <p>We’re grateful to UiS for supporting us as we prepare for Norway’s lunar robotics competition, the <a href="https://www.norwegianspacecluster.no/look">LOOK Challenge</a>.</p>
+          <a class="visit" href="https://www.uis.no/en">Visit the university</a>
+        </div>
+      </article>
+    </div>
+{% endblock %}
+
+{% block actions %}
+            <a class="press" href="mailto:{{ email }}?subject=Sponsoring%20UiS%20MoonLab">Email the team</a>
+            <a href="./#rover">Explore the rover</a>
+{% endblock %}

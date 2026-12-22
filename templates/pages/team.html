@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+
+{% set title = "Our team | UiS MoonLab" %}
+{% set description = "Meet the UiS MoonLab students building our rover, collecting and transmitting data, navigating the surface and mapping lunar lava tubes." %}
+{% set social_description = "Explore the five student teams behind the UiS MoonLab rover." %}
+{% set preview = "team-preview.jpg" %}
+{% set preview_alt = "Five astronauts look towards Earth from the lunar surface" %}
+{% set body_class = "crew-page" %}
+{% set contact_title = "Say hello" %}
+{% set contact_text = "Curious about joining MoonLab? Tell us what you’d like to learn or build, and we’ll put you in touch with the right team." %}
+
+{% block head %}
+  <link rel="stylesheet" href="assets/css/team.css">
+  <script defer src="assets/js/team.js"></script>
+{% endblock %}
+
+{% block content %}
+    <div class="almanac">
+      <div class="wrap">
+        <div class="team-intro">
+          <h1>Meet the <span>team<svg aria-hidden="true" viewBox="0 0 320 172" fill="none"><ellipse cx="160" cy="86" rx="154" ry="60" transform="rotate(-13 160 86)" stroke="currentColor" stroke-width="2"/><circle cx="279" cy="22" r="9" fill="currentColor"/></svg></span></h1>
+          <p>We’re the students at the University of Stavanger building a rover to map lava tubes on the Moon.</p>
+        </div>
+        <div class="bar" hidden>
+          <div class="filters" role="group" aria-label="Filter by team"></div>
+          <select aria-label="Filter by team">
+              <option value="">Everyone</option>
+              <option value="rover" data-description="We design and build the chassis, suspension and wheels that keep the rover moving over uneven ground.">Rover</option>
+              <option value="collection" data-description="We set up the sensors, calibrate them and record the measurements that help us spot cavities beneath the surface.">Data collection</option>
+              <option value="transmitting" data-description="We build the radio link that carries survey readings back to the operator and sends commands to the rover.">Data transmitting</option>
+              <option value="navigation" data-description="We track where the rover is and plan routes around obstacles so every measurement has a position on the map.">Navigation</option>
+              <option value="processing" data-description="We match sensor readings with the rover’s position, filter out noise and turn the results into maps of possible lava tubes.">Survey data processing</option>
+            </select>
+          <div class="mode" role="group" aria-label="Directory layout">
+            <button aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg></button>
+            <button aria-label="List view" aria-pressed="false"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2"><path d="M0 3h20M0 10h20M0 17h20"/></svg></button>
+          </div>
+        </div>
+        <div class="directory">
+          <div class="results" aria-live="polite"></div>
+          <ul id="members">
+            <li data-team="rover" data-description="Coordinates wheel, suspension and chassis tests so the rover can cross rough ground.">
+              <button disabled aria-haspopup="dialog">
+                <span class="frame"><span class="photo" style="--x:0.2%;--y:0.2%" aria-hidden="true"></span></span>
+                <span class="name">Member 01</span>
+                <span class="open" aria-hidden="true">+</span>
+                <span class="role">Team lead</span>
+                <span class="group">Rover</span>
+              </button>
+            </li>
+            <li data-team="rover" data-description="Designs the frame and the joints that let the wheels follow an uneven surface.">
+              <button disabled aria-haspopup="dialog">
+                <span class="frame"><span class="photo" style="--x:0.2%;--y:99.8%" aria-hidden="true"></span></span>
+                <span class="name">Member 02</span>
+                <span class="open" aria-hidden="true">+</span>
+                <span class="role">Chassis &amp; suspension</span>
+                <span class="group">Rover</span>
+              </button>
+            </li>
+            <li data-team="rover" data-description="Tests how much torque the motors need to move the rover over loose material.">
+              <button disabled aria-haspopup="dialog">
+                <span class="frame"><span class="photo" style="--x:99.8%;--y:99.8%" aria-hidden="true"></span></span>
+                <span class="name">Member 03</span>
+                <span class="open" aria-hidden="true">+</span>
+                <span class="role">Drive systems</span>
+                <span class="group">Rover</span>
+              </button>
+            </li>
+            <li data-team="collection" data-description="Plans how the rover will collect readings across a survey area.">
+              <button disabled aria-haspopup="dialog">
+                <span class="frame"><span class="photo" style="--x:0.2%;--y:50%" aria-hidden="true"></span></span>
+                <span class="name">Member 04</span>
+                <span class="open" aria-hidden="true">+</span>
+                <span class="role">Team lead</span>
+                <span class="group">Data collection</span>
+              </button>
+            </li>
+            <li data-team="collection" data-description="Connects the sensors to the onboard computer and checks that each reading has a timestamp.">
+              <button disabled aria-haspopup="dialog">
+                <span class="frame"><span class="photo" style="--x:99.8%;--y:50%" aria-hidden="true"></span></span>
+                <span class="name">Member 05</span>
+                <span class="open" aria-hidden="true">+</span>
+                <span class="role">Sensor integration</span>
+                <span class="group">Data collection</span>
+              </button>
+            </li>
+            <li data-team="collection" data-description="Runs repeated scans over known targets to check how reliable the sensors are.">
+              <button disabled aria-haspopup="dialog">
+                <span class="frame"><span class="photo" style="--x:50%;--y:0.2%" aria-hidden="true"></span></span>
+                <span class="name">Member 06</span>
+                <span class="open" aria-hidden="true">+</span>
+                <span class="role">Calibration &amp; testing</span>
+                <span class="group">Data collection</span>
+              </button>
+            </li>
+            <li data-team="transmitting" data-description="Plans the communication link between the rover and its operator.">
+              <button disabled aria-haspopup="dialog">
+                <span class="frame"><span class="photo" style="--x:99.8%;--y:0.2%" aria-hidden="true"></span></span>
+                <span class="name">Member 07</span>
+                <span class="open" aria-hidden="true">+</span>
+                <span class="role">Team lead</span>
+                <span class="group">Data transmitting</span>
+              </button>
+            </li>
+            <li data-team="transmitting" data-description="Tests antenna positions and measures how the terrain affects signal strength.">
+              <button disabled aria-haspopup="dialog">
+                <span class="frame"><span class="photo" style="--x:50%;--y:99.8%" aria-hidden="true"></span></span>
+                <span class="name">Member 08</span>
+                <span class="open" aria-hidden="true">+</span>
+                <span class="role">Radio systems</span>
+                <span class="group">Data transmitting</span>
+              </button>
+            </li>
+            <li data-team="transmitting" data-description="Writes the code that packages sensor readings and checks for missing data.">
+              <button disabled aria-haspopup="dialog">
+                <span class="frame"><span class="photo" style="--x:50%;--y:50%" aria-hidden="true"></span></span>
+                <span class="name">Member 09</span>
+                <span class="open" aria-hidden="true">+</span>
+                <span class="role">Communications software</span>
+                <span class="group">Data transmitting</span>
+              </button>
+            </li>
+            <li data-team="navigation" data-description="Works out how to keep the rover on a survey route while it avoids obstacles.">
+              <button disabled aria-haspopup="dialog">
+                <span class="frame"><span class="photo flipped" style="--x:99.8%;--y:50%" aria-hidden="true"></span></span>
+                <span class="name">Member 10</span>
+                <span class="open" aria-hidden="true">+</span>
+                <span class="role">Team lead</span>
+                <span class="group">Navigation</span>
+              </button>
+            </li>
+            <li data-team="navigation" data-description="Combines wheel and sensor readings to estimate how far the rover has travelled.">
+              <button disabled aria-haspopup="dialog">
+                <span class="frame"><span class="photo flipped" style="--x:0.2%;--y:0.2%" aria-hidden="true"></span></span>
+                <span class="name">Member 11</span>
+                <span class="open" aria-hidden="true">+</span>
+                <span class="role">Localisation</span>
+                <span class="group">Navigation</span>
+              </button>
+            </li>
+            <li data-team="navigation" data-description="Plans routes that cover the survey area without sending the rover over unsafe slopes.">
+              <button disabled aria-haspopup="dialog">
+                <span class="frame"><span class="photo flipped" style="--x:50%;--y:50%" aria-hidden="true"></span></span>
+                <span class="name">Member 12</span>
+                <span class="open" aria-hidden="true">+</span>
+                <span class="role">Path planning</span>
+                <span class="group">Navigation</span>
+              </button>
+            </li>
+            <li data-team="processing" data-description="Connects the survey team’s measurements with the maps used to interpret them.">
+              <button disabled aria-haspopup="dialog">
+                <span class="frame"><span class="photo flipped" style="--x:50%;--y:0.2%" aria-hidden="true"></span></span>
+                <span class="name">Member 13</span>
+                <span class="open" aria-hidden="true">+</span>
+                <span class="role">Team lead</span>
+                <span class="group">Survey data processing</span>
+              </button>
+            </li>
+            <li data-team="processing" data-description="Filters noisy signals and looks for patterns that might indicate a cavity.">
+              <button disabled aria-haspopup="dialog">
+                <span class="frame"><span class="photo flipped" style="--x:99.8%;--y:0.2%" aria-hidden="true"></span></span>
+                <span class="name">Member 14</span>
+                <span class="open" aria-hidden="true">+</span>
+                <span class="role">Signal processing</span>
+                <span class="group">Survey data processing</span>
+              </button>
+            </li>
+            <li data-team="processing" data-description="Turns measurements from multiple passes into a map of the ground below the rover.">
+              <button disabled aria-haspopup="dialog">
+                <span class="frame"><span class="photo flipped" style="--x:99.8%;--y:99.8%" aria-hidden="true"></span></span>
+                <span class="name">Member 15</span>
+                <span class="open" aria-hidden="true">+</span>
+                <span class="role">Mapping &amp; visualisation</span>
+                <span class="group">Survey data processing</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <dialog aria-labelledby="who">
+        <form method="dialog"><button aria-label="Close profile" autofocus>×</button></form>
+        <article>
+          <section>
+            <small></small>
+            <h2 id="who"></h2>
+            <b></b>
+            <p></p>
+            <a>Contact this team ↗</a>
+          </section>
+        </article>
+        <div class="turn"><button aria-label="Previous member">←</button><span></span><button aria-label="Next member">→</button></div>
+      </dialog>
+    </div>
+{% endblock %}
+
+{% block actions %}
+            <a class="press" href="mailto:{{ email }}?subject=Joining%20UiS%20MoonLab">Email the team</a>
+            <a href="./#team">Explore roles</a>
+{% endblock %}

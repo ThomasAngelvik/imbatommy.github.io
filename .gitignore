@@ -1,0 +1,12 @@
+# macOS metadata
+.DS_Store
+
+# Python virtual environments and bytecode
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Rendered from templates/pages by build.py
+/docs/*.html

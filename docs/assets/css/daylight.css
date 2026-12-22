@@ -107,3 +107,15 @@ h1 { position:absolute; inset:1% var(--pad) auto; color:var(--red) }
 .graph text { cursor:pointer }
 .scan-stage { touch-action:pan-y pinch-zoom }
 .explainer summary { padding-block:.8rem }
+
+nav [aria-current="page"] { text-decoration:underline var(--red) 3px; text-underline-offset:.35em }
+@media(min-width:58.01rem) and (max-width:78rem){
+  header .wrap { gap:.8rem }
+  nav { gap:1.5vw }
+  header .brand { font-size:1.45rem }
+  header .press { padding-inline:1rem }
+}
+@media(min-width:58.01rem) and (max-width:62rem){
+  header nav { gap:1.05vw; font-size:.93rem }
+  header .brand { font-size:1.35rem }
+}

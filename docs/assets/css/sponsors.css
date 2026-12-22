@@ -1,10 +1,3 @@
-nav [aria-current="page"] { text-decoration:underline var(--red) 3px; text-underline-offset:.35em }
-@media(min-width:58.01rem) and (max-width:73rem){
-  header .wrap { gap:.8rem }
-  nav { gap:1.5vw }
-  header .brand { font-size:1.45rem }
-  header .press { padding-inline:1rem }
-}
 /* Ridge run. Each logo's data-class controls its size and placement. */
 .sponsor-credit { container-type:inline-size }
 .sponsor-credit > a {

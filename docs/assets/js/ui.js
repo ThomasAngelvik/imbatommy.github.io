@@ -1,8 +1,8 @@
 (() => {
   // Direct file previews don't have GitHub Pages' extensionless routing.
   if (location.protocol === 'file:') {
-    document.querySelectorAll('a[href="sponsors"]').forEach(link => {
-      link.href = 'sponsors.html';
+    document.querySelectorAll('a[href="sponsors"], a[href="team"]').forEach(link => {
+      link.href = link.getAttribute('href') + '.html';
     });
     document.querySelectorAll('a[href="./"], a[href^="./#"]').forEach(link => {
       link.href = 'index.html' + link.hash;
